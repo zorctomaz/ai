@@ -14,6 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>FOTRA :: AI</title>
+<meta name="description" content="AI rešitve po meri za podjetja: AI agenti, avtomatizacija procesov, e-pošta, dokumenti, ponudbe, povezave z ERP in CRM, chatboti, analitika in glasovni asistenti.">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
 
@@ -268,6 +269,76 @@
   }
   .snake-close:hover{ color: var(--yellow); }
 
+  /* ---------- New AI presentation sections ---------- */
+  .tagline{ color: var(--cyan); font-size: clamp(1rem, 3vw, 1.2rem); letter-spacing:.06em; margin: 0 0 1rem; }
+  .sec-title{
+    font-family:'VT323', monospace; font-weight:normal;
+    font-size: clamp(1.6rem, 5vw, 2.1rem); line-height:1.1; letter-spacing:.08em;
+    color: var(--yellow); text-shadow: 0 0 6px rgba(255,255,85,0.35);
+    margin: 2.4rem 0 1rem; padding-bottom:.35rem; border-bottom: 2px dashed var(--cyan-dim);
+    scroll-margin-top: 1rem;
+  }
+  .toc{ display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; margin: 1.4rem 0 .5rem; font-size: 1.2rem; }
+  .toc a{ color: var(--cyan); text-decoration:none; }
+  .toc a:hover, .toc a:focus-visible{ color: var(--yellow); }
+
+  .diagram{
+    display:grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);
+    align-items:center; gap:.8rem; margin: 1.6rem 0 1rem;
+  }
+  .dg-col{ border: 3px double var(--cyan-dim); background: var(--dos-blue); padding:.7rem .9rem; height:100%; }
+  .dg-core{ border-color: var(--yellow); background: var(--black); }
+  .dg-h{ margin:0 0 .4rem; color: var(--yellow); letter-spacing:.08em; font-size:1.3rem; }
+  .dg-col ul{ list-style:none; margin:0; padding:0; font-size:1.2rem; line-height:1.35; }
+  .dg-col li::before{ content:"\25A0  "; color: var(--cyan-dim); }
+  .dg-core li::before{ content:"> "; color: var(--yellow); }
+  .dg-arrow{ color: var(--cyan); font-size:1.6rem; }
+  .flow{ display:inline-block; animation: flow 1.4s steps(4) infinite; }
+  @keyframes flow{ 0%{ opacity:.25; } 50%{ opacity:1; } 100%{ opacity:.25; } }
+  @media (max-width: 760px){
+    .diagram{ grid-template-columns: minmax(0,1fr); }
+    .dg-arrow{ text-align:center; transform: rotate(90deg); line-height:1; }
+  }
+
+  .grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap:1rem; }
+  .card{ border: 3px double var(--cyan-dim); background: var(--dos-blue); padding: .9rem 1rem 1rem; min-width:0; }
+  .card h3{ margin:0 0 .5rem; font-weight:normal; color: var(--cyan); font-size:1.45rem; letter-spacing:.05em; line-height:1.1; }
+  .card .num{ color: var(--yellow); }
+  .card p{ margin:0 0 .6rem; font-size:1.2rem; line-height:1.35; }
+  .card ul{ list-style:none; margin:0 0 .7rem; padding:0; font-size:1.15rem; line-height:1.35; }
+  .card li{ padding-left:1.2em; text-indent:-1.2em; }
+  .card li::before{ content:"> "; color: var(--yellow); }
+  .card .ex{ margin:0; padding-top:.5rem; border-top: 1px dashed var(--cyan-dim); color: var(--grey); }
+  .card .ex b{ color: var(--white); font-weight:normal; }
+
+  .ind{ border-top: 1px dashed var(--cyan-dim); }
+  .ind-row{ display:grid; grid-template-columns: minmax(0, 17em) minmax(0,1fr); gap:.3rem 1.2rem; padding:.55rem 0; border-bottom: 1px dashed var(--cyan-dim); font-size:1.2rem; line-height:1.35; }
+  .ind-t{ color: var(--cyan); letter-spacing:.05em; }
+  @media (max-width: 600px){ .ind-row{ grid-template-columns: minmax(0,1fr); } }
+
+  .steps{ list-style:none; counter-reset: st; margin:0; padding:0; display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap:.8rem; }
+  .steps li{ counter-increment: st; border-left: 3px solid var(--yellow); padding: .2rem 0 .2rem .8rem; font-size:1.2rem; line-height:1.35; }
+  .steps li::before{ content: counter(st, decimal-leading-zero); display:block; color: var(--yellow); font-size:1.8rem; line-height:1; }
+  .st-t{ display:block; color: var(--cyan); letter-spacing:.05em; }
+
+  .faq details{ border-bottom: 1px dashed var(--cyan-dim); padding:.5rem 0; font-size:1.25rem; }
+  .faq summary{ cursor:pointer; color: var(--cyan); list-style:none; }
+  .faq summary::-webkit-details-marker{ display:none; }
+  .faq summary::before{ content:"[+] "; color: var(--yellow); }
+  .faq details[open] summary::before{ content:"[-] "; }
+  .faq details p{ margin:.4rem 0 .2rem 2.1em; line-height:1.4; }
+
+  .tech{ margin-top:1.8rem; color: var(--grey); }
+  .cta{ border: 6px double var(--yellow); background: var(--black); padding: 1.1rem 1.2rem 1.3rem; margin: 1.4rem 0 1.4rem; scroll-margin-top:1rem; }
+  .cta-t{ margin:0 0 .5rem; font-weight:normal; color: var(--yellow); font-size: clamp(1.6rem, 5vw, 2.1rem); letter-spacing:.08em; line-height:1.1; }
+  .cta p{ margin:0 0 .9rem; font-size:1.25rem; line-height:1.4; }
+  .cta-btn{ display:inline-block; color: var(--black); background: var(--cyan); padding:.25rem .8rem; font-size:1.4rem; text-decoration:none; }
+  .cta-btn:hover, .cta-btn:focus-visible{ background: var(--yellow); }
+  @media (prefers-reduced-motion: reduce){ .flow{ animation:none; } }
+  .intl{ border: 3px double var(--yellow); background: var(--dos-blue); padding: .9rem 1.1rem .4rem; margin: 1.2rem 0 .6rem; }
+  .intl-t{ margin:0 0 .5rem; font-weight:normal; color: var(--yellow); font-size: clamp(1.4rem, 4.5vw, 1.8rem); letter-spacing:.08em; line-height:1.1; }
+  .intl p{ margin:0 0 .6rem; font-size:1.25rem; line-height:1.4; }
+
   .prompt{ color: var(--white); }
 
   .cursor{
@@ -316,13 +387,104 @@
 
     <div class="content-band">
       <div class="content-band-inner">
-        <p class="body-text" data-sl="Pri načrtovanju rešitev ni več v ospredju, kako je nekaj tehnično izvedeno, temveč kaj podjetje dejansko potrebuje - za tehnično izvedbo poskrbijo AI orodja." data-en="When designing solutions, what matters is no longer how something is technically built, but what the business actually needs - the technical execution is handled by AI tools.">Pri načrtovanju rešitev ni več v ospredju, kako je nekaj tehnično izvedeno, temveč kaj podjetje dejansko potrebuje - za tehnično izvedbo poskrbijo AI orodja.</p>
-
-        <p class="body-text" data-sl="Namesto ločenih rešitev za vsak del poslovanja s pomočjo AI orodij povežemo celotno infrastrukturo podjetja - sisteme, aplikacije, podatke in procese - v en sam povezan sistem, ki deluje kot celota, brez spreminjanja obstoječih aplikacij, poizvedb ali procesov, saj se vsaka nova potreba preprosto vgradi v že delujoč sistem." data-en="Instead of separate solutions for every part of the business, we use AI tools to connect a company's entire infrastructure - systems, applications, data and processes - into one connected system that works as a whole, without changing existing applications, queries or processes, since every new need is simply built into the already-working system.">Namesto ločenih rešitev za vsak del poslovanja s pomočjo AI orodij povežemo celotno infrastrukturo podjetja - sisteme, aplikacije, podatke in procese - v en sam povezan sistem, ki deluje kot celota, brez spreminjanja obstoječih aplikacij, poizvedb ali procesov, saj se vsaka nova potreba preprosto vgradi v že delujoč sistem.</p>
-
-        <p class="body-text highlight" data-sl="Prednost našega pristopa pred klasičnimi, ločenimi rešitvami je, da s pomočjo AI orodij celotno infrastrukturo podjetja povežemo v en sam integriran sistem namesto zbirke nepovezanih aplikacij in orodij. Tak pristop omogoča optimizacijo administracije ter dostop do podatkov kadarkoli in kjerkoli." data-en="The advantage of our approach over classic, siloed solutions is that we use AI tools to connect a company's entire infrastructure into one integrated system instead of a collection of disconnected applications and tools. This enables optimized administration and access to data anytime, anywhere.">Prednost našega pristopa pred klasičnimi, ločenimi rešitvami je, da s pomočjo AI orodij celotno infrastrukturo podjetja povežemo v en sam integriran sistem namesto zbirke nepovezanih aplikacij in orodij. Tak pristop omogoča optimizacijo administracije ter dostop do podatkov kadarkoli in kjerkoli.</p>
-
-        <p class="body-text" data-sl="Vse poizvedbe in integracije so narejene s pomočjo Claude, AI asistenta podjetja Anthropic." data-en="All queries and integrations are built with the help of Claude, Anthropic's AI assistant.">Vse poizvedbe in integracije so narejene s pomočjo Claude, AI asistenta podjetja Anthropic.</p>
+<div class="lang-block" data-block="sl">
+<p class="tagline">AI REŠITVE PO MERI ZA PODJETJA</p>
+<p class="body-text">Pri načrtovanju rešitev ni več v ospredju, kako je nekaj tehnično izvedeno, temveč kaj podjetje dejansko potrebuje - za tehnično izvedbo poskrbijo AI orodja. Ne ostanemo pri delavnicah o ChatGPT: v vaše poslovanje vgradimo delujoče AI agente, avtomatizacije in povezave med programi, ki jih že uporabljate.</p>
+<div class="intl"><h2 class="intl-t">IZKUŠNJE Z MEDNARODNIM POSLOVANJEM</h2><p>Za nami je več integracij v podjetjih, ki poslujejo mednarodno. Poznamo izzive, ki jih ima podjetje s tujimi kupci in partnerji: več jezikov in valut, različna davčna pravila in dokumenti, sistemi v več državah.</p><p>To je naša velika prednost pred ostalimi ponudniki: rešitve ne zasnujemo le za lokalni trg, ampak tako, da delujejo tudi, ko podjetje raste čez mejo.</p></div>
+<div class="diagram" aria-hidden="true">
+  <div class="dg-col"><p class="dg-h">VAŠI SISTEMI</p><ul><li>ERP / knjigovodstvo</li><li>CRM / prodaja</li><li>E-pošta</li><li>Dokumenti in računi</li><li>Spletna stran</li><li>Excel / baze</li></ul></div>
+  <div class="dg-arrow"><span class="flow">&gt;&gt;&gt;</span></div>
+  <div class="dg-col dg-core"><p class="dg-h">AI JEDRO</p><ul><li>AI agenti</li><li>avtomatizacije</li><li>baza znanja</li><li>človek potrdi</li></ul></div>
+  <div class="dg-arrow"><span class="flow">&gt;&gt;&gt;</span></div>
+  <div class="dg-col"><p class="dg-h">REZULTAT</p><ul><li>ponudba v minutah</li><li>knjižen račun</li><li>odgovor stranki</li><li>poročilo v ponedeljek</li><li>odgovor iz vseh podatkov</li></ul></div>
+</div>
+<nav class="toc"><a href="#zakaj-sl">[1] ZAKAJ</a><a href="#storitve-sl">[2] STORITVE</a><a href="#panoge-sl">[3] PANOGE</a><a href="#postopek-sl">[4] POSTOPEK</a><a href="#vprasanja-sl">[5] VPRAŠANJA</a><a href="#kontakt-sl">[6] KONTAKT</a></nav>
+<h2 class="sec-title" id="zakaj-sl">ZAKAJ IMPLEMENTACIJA PO MERI</h2>
+<p class="body-text">Večina AI ponudbe v regiji so uvodne delavnice. Mi rešitev načrtujemo, izdelamo, povežemo z vašimi sistemi in jo vzdržujemo, tako da sisteme, podatke in procese povežemo v en sam sistem, ki deluje kot celota.</p>
+<p class="body-text highlight">Obstoječih aplikacij in procesov ni treba spreminjati: vsaka nova potreba se vgradi v že delujoč sistem. Manj administracije, podatki pa dostopni kadarkoli in kjerkoli.</p>
+<h2 class="sec-title" id="storitve-sl">KAJ LAHKO INTEGRIRAMO</h2><p class="body-text">Vsako področje lahko uvedemo samostojno ali kot del celote.</p><div class="grid">
+<article class="card"><h3><span class="num">01</span> AI AGENTI</h3><p>Digitalni sodelavci, ki samostojno opravijo zaključeno nalogo in rezultat pošljejo v potrditev.</p><ul><li>prodaja, nabava, administracija, podpora</li><li>delo v več programih hkrati</li><li>pomembne odločitve potrdi človek</li></ul><p class="ex"><b>Primer:</b> agent prebere povpraševanje, preveri zalogo in cenik v ERP ter pripravi osnutek ponudbe.</p></article>
+<article class="card"><h3><span class="num">02</span> AVTOMATIZACIJA PROCESOV</h3><p>Ponavljajoče se ročno delo prenesemo na sistem.</p><ul><li>prenos podatkov brez pretipkavanja</li><li>opomniki, roki, odobritve</li><li>sprožilci iz e-pošte, obrazcev in koledarja</li></ul><p class="ex"><b>Primer:</b> nova stranka iz obrazca se vpiše v CRM, odpre se mapa projekta, prodajalec dobi nalogo.</p></article>
+<article class="card"><h3><span class="num">03</span> E-POŠTA</h3><p>Predal, ki se razvrsti sam, in odgovori, pripravljeni vnaprej.</p><ul><li>razvrščanje po vrsti in nujnosti</li><li>osnutki odgovorov v vašem slogu in tujih jezikih</li><li>izluščenje naročil in reklamacij</li></ul><p class="ex"><b>Primer:</b> reklamacije gredo v servis z že izpolnjenim zapisom.</p></article>
+<article class="card"><h3><span class="num">04</span> DOKUMENTI, RAČUNI, PONUDBE</h3><p>AI prebere dokument kot človek in podatke vnese tja, kamor sodijo.</p><ul><li>prejeti računi in dobavnice v knjiženje</li><li>ponudbe in predračuni iz vašega cenika v minutah</li><li>pregled pogodb in dokumenti iz predlog</li></ul><p class="ex"><b>Primer:</b> prejeti PDF računi se preverijo proti naročilnici in pripravijo za knjiženje.</p></article>
+<article class="card"><h3><span class="num">05</span> POVEZAVE Z ERP IN CRM</h3><p>Programov ni treba menjati. Povežemo tiste, ki jih že imate.</p><ul><li>npr. Pantheon, Minimax, SAP Business One, Odoo, HubSpot</li><li>Microsoft 365, Google Workspace, spletne trgovine</li><li>vprašanja v naravnem jeziku nad vsemi viri</li></ul><p class="ex"><b>Primer:</b> &quot;Koliko smo letos prodali kupcu X?&quot; - odgovor iz ERP in CRM v nekaj sekundah.</p></article>
+<article class="card"><h3><span class="num">06</span> CHATBOTI IN GLAS</h3><p>Pomočnik za stranke 24 ur na dan in govor, ki postane zapis.</p><ul><li>chatbot na spletni strani, Messengerju, WhatsAppu</li><li>prepis in povzetek sestankov in klicev</li><li>glasovni vnos s terena</li></ul><p class="ex"><b>Primer:</b> vodja gradbišča narekuje dnevno poročilo, sistem ga shrani v projekt.</p></article>
+<article class="card"><h3><span class="num">07</span> BAZA ZNANJA</h3><p>Zaposleni vprašajo, AI odgovori iz vaše dokumentacije in navede vir.</p><ul><li>pravilniki, navodila, tehnična dokumentacija</li><li>hitrejše uvajanje novih sodelavcev</li><li>znanje ostane v podjetju</li></ul><p class="ex"><b>Primer:</b> serviser na terenu dobi postopek za stroj iz priročnika.</p></article>
+<article class="card"><h3><span class="num">08</span> ANALITIKA IN POROČILA</h3><p>Poročila brez ročnega dela v Excelu.</p><ul><li>samodejna tedenska in mesečna poročila</li><li>opozorila ob odstopanjih</li><li>napovedi prodaje in denarnega toka</li></ul><p class="ex"><b>Primer:</b> vsak ponedeljek vodstvo dobi povzetek prodaje in terjatev.</p></article>
+<article class="card"><h3><span class="num">09</span> IZOBRAŽEVANJE IN PODPORA</h3><p>Ekipa rešitev zna uporabljati in ji zaupa.</p><ul><li>delavnice na vaših primerih</li><li>pravila za varno rabo AI</li><li>vzdrževanje in nadgradnje</li></ul><p class="ex"><b>Primer:</b> po uvedbi praktično usposabljanje in navodila za vsak postopek.</p></article>
+</div>
+<h2 class="sec-title" id="panoge-sl">PO PANOGAH</h2><div class="ind">
+<div class="ind-row"><span class="ind-t">PROIZVODNJA</span><span class="ind-d">delovni nalogi, nabava, kakovost, dokumentacija</span></div>
+<div class="ind-row"><span class="ind-t">GRADBENIŠTVO IN OBRT</span><span class="ind-d">predračuni, gradbeni dnevniki, ponudbe</span></div>
+<div class="ind-row"><span class="ind-t">TURIZEM IN GOSTINSTVO</span><span class="ind-d">rezervacije, gostje v več jezikih, ocene</span></div>
+<div class="ind-row"><span class="ind-t">RAČUNOVODSTVO IN PISARNE</span><span class="ind-d">prejeti računi, e-računi, rokovniki</span></div>
+<div class="ind-row"><span class="ind-t">TRGOVINA</span><span class="ind-d">opisi izdelkov, zaloga, podpora kupcem</span></div>
+</div>
+<h2 class="sec-title" id="postopek-sl">KAKO POTEKA SODELOVANJE</h2><ol class="steps">
+<li><span class="st-t">POGOVOR</span><span class="st-d">kje se izgubi največ časa.</span></li>
+<li><span class="st-t">NAČRT</span><span class="st-d">predlog rešitev, strošek in korist.</span></li>
+<li><span class="st-t">PILOT</span><span class="st-d">ena rešitev v nekaj tednih, na vaših podatkih.</span></li>
+<li><span class="st-t">UVEDBA</span><span class="st-d">razširitev in usposabljanje.</span></li>
+<li><span class="st-t">PODPORA</span><span class="st-d">nove potrebe se vgradijo v sistem.</span></li>
+</ol>
+<h2 class="sec-title" id="vprasanja-sl">POGOSTA VPRAŠANJA</h2><div class="faq">
+<details><summary>Ali moramo zamenjati programe?</summary><p>Ne. Če program omogoča dostop do podatkov (vmesnik, baza ali izvoz), ga povežemo.</p></details>
+<details><summary>Ali je AI dovolj zanesljiv?</summary><p>Pomembne odločitve potrdi človek, rešitev pa pred uvedbo preizkusimo na vaših podatkih.</p></details>
+<details><summary>Koliko stane?</summary><p>Odvisno od obsega. Začnemo z manjšim pilotom, ki pokaže korist pred večjim vložkom.</p></details>
+<details><summary>Ali so na voljo spodbude?</summary><p>Občasno so na voljo razpisi in vavčerji za digitalizacijo. Pomagamo pripraviti tehnični del.</p></details>
+</div>
+<p class="body-text tech">Vse poizvedbe in integracije so narejene s pomočjo Claude, AI asistenta podjetja Anthropic.</p>
+<div class="cta" id="kontakt-sl"><h2 class="cta-t">ZAČNIMO Z ENIM PROCESOM</h2><p>Pišite nam, kaj vam vzame največ časa. Odgovorimo s predlogom prvega pilota.</p><a class="cta-btn" href="mailto:info@fotra.net?subject=AI">[ info@fotra.net ]</a></div>
+</div>
+<div class="lang-block" data-block="en" hidden>
+<p class="tagline">CUSTOM AI SOLUTIONS FOR BUSINESSES</p>
+<p class="body-text">When designing solutions, what matters is no longer how something is technically built, but what the business actually needs - the technical execution is handled by AI tools. We don&#x27;t stop at ChatGPT workshops: we build working AI agents, automations and connections between the programs you already use into your business.</p>
+<div class="intl"><h2 class="intl-t">EXPERIENCE WITH INTERNATIONAL BUSINESS</h2><p>We have several integrations behind us in companies that operate internationally. We know the challenges a business faces with foreign customers and partners: multiple languages and currencies, different tax rules and documents, systems across several countries.</p><p>This is our big advantage over other providers: we don&#x27;t design solutions for the local market only, but so that they keep working when the business grows across borders.</p></div>
+<div class="diagram" aria-hidden="true">
+  <div class="dg-col"><p class="dg-h">YOUR SYSTEMS</p><ul><li>ERP / accounting</li><li>CRM / sales</li><li>Email</li><li>Documents &amp; invoices</li><li>Website</li><li>Excel / databases</li></ul></div>
+  <div class="dg-arrow"><span class="flow">&gt;&gt;&gt;</span></div>
+  <div class="dg-col dg-core"><p class="dg-h">AI CORE</p><ul><li>AI agents</li><li>automations</li><li>knowledge base</li><li>human approves</li></ul></div>
+  <div class="dg-arrow"><span class="flow">&gt;&gt;&gt;</span></div>
+  <div class="dg-col"><p class="dg-h">RESULT</p><ul><li>quote in minutes</li><li>booked invoice</li><li>customer answered</li><li>Monday report</li><li>answer from all data</li></ul></div>
+</div>
+<nav class="toc"><a href="#zakaj-en">[1] WHY</a><a href="#storitve-en">[2] SERVICES</a><a href="#panoge-en">[3] INDUSTRIES</a><a href="#postopek-en">[4] PROCESS</a><a href="#vprasanja-en">[5] FAQ</a><a href="#kontakt-en">[6] CONTACT</a></nav>
+<h2 class="sec-title" id="zakaj-en">WHY CUSTOM IMPLEMENTATION</h2>
+<p class="body-text">Most AI offerings in the region are introductory workshops. We design the solution, build it, connect it to your systems and maintain it, joining systems, data and processes into one system that works as a whole.</p>
+<p class="body-text highlight">Existing applications and processes don&#x27;t need to change: every new need is built into the already-working system. Less administration, and data available anytime, anywhere.</p>
+<h2 class="sec-title" id="storitve-en">WHAT WE CAN INTEGRATE</h2><p class="body-text">Each area can be introduced on its own or as part of the whole.</p><div class="grid">
+<article class="card"><h3><span class="num">01</span> AI AGENTS</h3><p>Digital co-workers that complete a whole task on their own and send the result for approval.</p><ul><li>sales, purchasing, admin, support</li><li>work across several programs</li><li>a human approves important decisions</li></ul><p class="ex"><b>Example:</b> the agent reads an inquiry, checks stock and prices in the ERP and drafts a quote.</p></article>
+<article class="card"><h3><span class="num">02</span> PROCESS AUTOMATION</h3><p>Repetitive manual work moves to the system.</p><ul><li>data transfer without retyping</li><li>reminders, deadlines, approvals</li><li>triggers from email, forms and calendar</li></ul><p class="ex"><b>Example:</b> a new customer from a web form goes into the CRM, a project folder opens, sales gets a task.</p></article>
+<article class="card"><h3><span class="num">03</span> EMAIL</h3><p>An inbox that sorts itself and replies prepared in advance.</p><ul><li>sorting by type and urgency</li><li>draft replies in your style and other languages</li><li>extracting orders and complaints</li></ul><p class="ex"><b>Example:</b> complaints go to service with the record already filled in.</p></article>
+<article class="card"><h3><span class="num">04</span> DOCUMENTS, INVOICES, QUOTES</h3><p>AI reads a document like a person and puts the data where it belongs.</p><ul><li>received invoices and delivery notes to bookkeeping</li><li>quotes from your price list in minutes</li><li>contract review and documents from templates</li></ul><p class="ex"><b>Example:</b> received PDF invoices are matched to the purchase order and prepared for booking.</p></article>
+<article class="card"><h3><span class="num">05</span> ERP &amp; CRM INTEGRATION</h3><p>No need to switch programs. We connect the ones you have.</p><ul><li>e.g. Pantheon, Minimax, SAP Business One, Odoo, HubSpot</li><li>Microsoft 365, Google Workspace, online shops</li><li>plain-language questions across all sources</li></ul><p class="ex"><b>Example:</b> &quot;How much did we sell to customer X this year?&quot; - answered from ERP and CRM in seconds.</p></article>
+<article class="card"><h3><span class="num">06</span> CHATBOTS &amp; VOICE</h3><p>A customer assistant 24 hours a day, and speech that becomes a record.</p><ul><li>chatbot on your website, Messenger, WhatsApp</li><li>meeting and call transcripts and summaries</li><li>voice entry from the field</li></ul><p class="ex"><b>Example:</b> a site manager dictates the daily report; the system files it in the project.</p></article>
+<article class="card"><h3><span class="num">07</span> KNOWLEDGE BASE</h3><p>Staff ask, AI answers from your documentation and cites the source.</p><ul><li>policies, manuals, technical docs</li><li>faster onboarding</li><li>knowledge stays in the company</li></ul><p class="ex"><b>Example:</b> a field technician gets the machine procedure from the manual.</p></article>
+<article class="card"><h3><span class="num">08</span> ANALYTICS &amp; REPORTS</h3><p>Reports without manual Excel work.</p><ul><li>automatic weekly and monthly reports</li><li>alerts on deviations</li><li>sales and cash-flow forecasts</li></ul><p class="ex"><b>Example:</b> every Monday management gets a summary of sales and receivables.</p></article>
+<article class="card"><h3><span class="num">09</span> TRAINING &amp; SUPPORT</h3><p>The team knows how to use the solution and trusts it.</p><ul><li>workshops on your own cases</li><li>rules for safe AI use</li><li>maintenance and upgrades</li></ul><p class="ex"><b>Example:</b> hands-on training and instructions for each procedure after rollout.</p></article>
+</div>
+<h2 class="sec-title" id="panoge-en">BY INDUSTRY</h2><div class="ind">
+<div class="ind-row"><span class="ind-t">MANUFACTURING</span><span class="ind-d">work orders, purchasing, quality, documentation</span></div>
+<div class="ind-row"><span class="ind-t">CONSTRUCTION &amp; TRADES</span><span class="ind-d">estimates, site logs, quotes</span></div>
+<div class="ind-row"><span class="ind-t">TOURISM &amp; HOSPITALITY</span><span class="ind-d">bookings, guests in several languages, reviews</span></div>
+<div class="ind-row"><span class="ind-t">ACCOUNTING &amp; OFFICES</span><span class="ind-d">received invoices, e-invoices, deadlines</span></div>
+<div class="ind-row"><span class="ind-t">RETAIL</span><span class="ind-d">product descriptions, stock, customer support</span></div>
+</div>
+<h2 class="sec-title" id="postopek-en">HOW WE WORK TOGETHER</h2><ol class="steps">
+<li><span class="st-t">CONVERSATION</span><span class="st-d">where the most time is lost.</span></li>
+<li><span class="st-t">PLAN</span><span class="st-d">proposed solutions, cost and benefit.</span></li>
+<li><span class="st-t">PILOT</span><span class="st-d">one solution in a few weeks, on your data.</span></li>
+<li><span class="st-t">ROLLOUT</span><span class="st-d">extension and training.</span></li>
+<li><span class="st-t">SUPPORT</span><span class="st-d">new needs are built into the system.</span></li>
+</ol>
+<h2 class="sec-title" id="vprasanja-en">FREQUENT QUESTIONS</h2><div class="faq">
+<details><summary>Do we have to replace our software?</summary><p>No. If a program allows access to its data (an API, database or export), we connect it.</p></details>
+<details><summary>Is AI reliable enough?</summary><p>A human approves important decisions, and we test the solution on your data before rollout.</p></details>
+<details><summary>How much does it cost?</summary><p>It depends on scope. We start with a smaller pilot that shows the benefit before a larger investment.</p></details>
+<details><summary>Are there subsidies?</summary><p>Calls and vouchers for digitalisation are available from time to time. We help prepare the technical part.</p></details>
+</div>
+<p class="body-text tech">All queries and integrations are built with the help of Claude, Anthropic&#x27;s AI assistant.</p>
+<div class="cta" id="kontakt-en"><h2 class="cta-t">LET&#x27;S START WITH ONE PROCESS</h2><p>Tell us what takes up the most time. We&#x27;ll reply with a proposal for a first pilot.</p><a class="cta-btn" href="mailto:info@fotra.net?subject=AI">[ info@fotra.net ]</a></div>
+</div>
       </div>
     </div>
 
@@ -366,6 +528,9 @@
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-sl][data-en]').forEach(function(el){
       el.textContent = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-sl');
+    });
+    document.querySelectorAll('.lang-block').forEach(function(b){
+      b.hidden = b.getAttribute('data-block') !== lang;
     });
     document.querySelectorAll('.lang-btn').forEach(function(btn){
       btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
@@ -515,8 +680,8 @@
 
     var termLog = document.getElementById('termLog');
     var termHelp = {
-      sl: ['Ukazi: BACK = nazaj na fotra.net    SNAKE = igra Kača', 'CLS = počisti zaslon    HELP = ta pomoč'],
-      en: ['Commands: BACK = back to fotra.net    SNAKE = Snake game', 'CLS = clear screen    HELP = this help']
+      sl: ['Ukazi: STORITVE = seznam storitev    KONTAKT = pišite nam', 'BACK = nazaj na fotra.net    SNAKE = igra Kača', 'CLS = počisti zaslon    HELP = ta pomoč'],
+      en: ['Commands: SERVICES = list of services    CONTACT = write to us', 'BACK = back to fotra.net    SNAKE = Snake game', 'CLS = clear screen    HELP = this help']
     };
     var termUnknown = {
       sl: function(c){ return ["'" + c + "' ni prepoznan kot ukaz.", 'Vtipkaj HELP za pomoč.']; },
@@ -530,6 +695,7 @@
       });
       termLog.scrollTop = termLog.scrollHeight;
     }
+    var termSvc = { sl: ['01 AI AGENTI', '02 AVTOMATIZACIJA PROCESOV', '03 E-POŠTA', '04 DOKUMENTI, RAČUNI, PONUDBE', '05 POVEZAVE Z ERP IN CRM', '06 CHATBOTI IN GLAS', '07 BAZA ZNANJA', '08 ANALITIKA IN POROČILA', '09 IZOBRAŽEVANJE IN PODPORA'], en: ['01 AI AGENTS', '02 PROCESS AUTOMATION', '03 EMAIL', '04 DOCUMENTS, INVOICES, QUOTES', '05 ERP & CRM INTEGRATION', '06 CHATBOTS & VOICE', '07 KNOWLEDGE BASE', '08 ANALYTICS & REPORTS', '09 TRAINING & SUPPORT'] };
     function termRunCommand(raw){
       var cmd = raw.trim();
       if(!cmd) return;
@@ -543,6 +709,18 @@
       if(norm === 'SNAKE'){
         termPrint([currentLang() === 'sl' ? 'Zaganjam KACA.EXE ...' : 'Launching SNAKE.EXE ...']);
         window.setTimeout(openSnake, 200);
+        return;
+      }
+      if(norm === 'STORITVE' || norm === 'SERVICES'){
+        termPrint(termSvc[currentLang()]);
+        var t = document.getElementById('storitve-' + currentLang());
+        if(t) t.scrollIntoView({ behavior:'smooth', block:'start' });
+        return;
+      }
+      if(norm === 'KONTAKT' || norm === 'CONTACT'){
+        termPrint(['info@fotra.net']);
+        var k = document.getElementById('kontakt-' + currentLang());
+        if(k) k.scrollIntoView({ behavior:'smooth', block:'start' });
         return;
       }
       if(norm === 'HELP' || norm === '?'){ termPrint(termHelp[currentLang()]); return; }
