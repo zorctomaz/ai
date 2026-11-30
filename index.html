@@ -59,6 +59,9 @@ nav a:hover{color:var(--ink)}
 .kick{font-weight:600;color:var(--accent);margin-bottom:18px;font-size:16px}
 .hero .lead{font-size:clamp(17px,1.5vw,19px);color:rgba(255,255,255,.86);max-width:52ch}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.demo{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font:500 14px var(--mono);color:var(--c);text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.06)}
+.demo:hover{background:rgba(34,211,238,.14);box-shadow:0 0 24px rgba(34,211,238,.25)}
+.demo i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e}
 /* route picture */
 .route{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,1fr);gap:56px;margin-top:clamp(40px,5vw,64px)}
 .route::before{content:"";position:absolute;left:8%;right:8%;top:50%;height:2px;background:rgba(255,255,255,.35)}
@@ -226,7 +229,7 @@ sl:{
 nav:[['zakaj','Zakaj'],['storitve','Storitve'],['panoge','Panoge'],['postopek','Postopek'],['vprasanja','Vprašanja']],
 hbtn:'Pišite nam',savL:'Učinek',chatT:'fotra-agent · demo',chatL:'Primer pogovora z AI asistentom, ki pripravi ponudbo',chat:[['u','Pripravi ponudbo za Novak d.o.o.: 40 m² hrastovega parketa z montažo.'],['a','Preveril sem zalogo in cenik v ERP. Na zalogi: 52 m². Osnutek: 40 m² × 49,00 € + montaža = <code>2.480,00 € + DDV</code>. Pošljem v potrditev?'],['u','Da, in dodaj v CRM.'],['a','✓ Ponudba #2026-118 čaka na vašo potrditev. ✓ Zapis dodan v CRM, opomnik čez 3 dni.']],kick:'AI rešitve po meri za podjetja',h1:'Nič več kako, ampak kaj.',
 lead:'Pri načrtovanju rešitev ni več v ospredju, kako je nekaj tehnično izvedeno, temveč kaj podjetje dejansko potrebuje. Za tehnično izvedbo poskrbijo AI orodja. Ne ostanemo pri delavnicah o ChatGPT: v vaše poslovanje vgradimo delujoče AI agente, avtomatizacije in povezave med programi, ki jih že uporabljate.',
-cta1:'Predlagajte prvi pilot',cta2:'Kaj lahko integriramo',
+cta1:'Predlagajte prvi pilot',cta2:'Kaj lahko integriramo',demo:'Demo: agent za odprte postavke',
 route:[['Vaši sistemi',['ERP / knjigovodstvo','CRM / prodaja','E-pošta','Dokumenti in računi','Spletna stran','Excel / baze']],['AI jedro',['AI agenti','avtomatizacije','baza znanja','človek potrdi']],['Rezultat',['ponudba v minutah','knjižen račun','odgovor stranki','poročilo v ponedeljek','odgovor iz vseh podatkov']]],
 intlH:'Izkušnje z mednarodnim poslovanjem',
 intl:['Za nami je več integracij v podjetjih, ki poslujejo mednarodno. Poznamo izzive, ki jih ima podjetje s tujimi kupci in partnerji: več jezikov in valut, različna davčna pravila in dokumenti, sistemi v več državah.','To je naša velika prednost pred ostalimi ponudniki: rešitve ne zasnujemo le za lokalni trg, ampak tako, da delujejo tudi, ko podjetje raste čez mejo.'],
@@ -256,7 +259,7 @@ en:{
 nav:[['zakaj','Why'],['storitve','Services'],['panoge','Industries'],['postopek','Process'],['vprasanja','FAQ']],
 hbtn:'Contact us',savL:'Impact',chatT:'fotra-agent · demo',chatL:'Example conversation with an AI assistant preparing a quote',chat:[['u','Draft a quote for Novak Ltd: 40 m² of oak parquet incl. installation.'],['a','Checked stock and prices in the ERP. In stock: 52 m². Draft: 40 m² × €49.00 + installation = <code>€2,480.00 + VAT</code>. Send for approval?'],['u','Yes, and add it to the CRM.'],['a','✓ Quote #2026-118 is waiting for your approval. ✓ CRM record added, reminder in 3 days.']],kick:'Custom AI solutions for businesses',h1:'No more how, only what.',
 lead:'When designing solutions, what matters is no longer how something is technically built, but what the business actually needs. The technical execution is handled by AI tools. We don\'t stop at ChatGPT workshops: we build working AI agents, automations and connections between the programs you already use into your business.',
-cta1:'Propose a first pilot',cta2:'What we can integrate',
+cta1:'Propose a first pilot',cta2:'What we can integrate',demo:'Demo: open-items agent (SL)',
 route:[['Your systems',['ERP / accounting','CRM / sales','Email','Documents & invoices','Website','Excel / databases']],['AI core',['AI agents','automations','knowledge base','human approves']],['Result',['quote in minutes','booked invoice','customer answered','Monday report','answer from all data']]],
 intlH:'Experience with international business',
 intl:['We have several integrations behind us in companies that operate internationally. We know the challenges a business faces with foreign customers and partners: multiple languages and currencies, different tax rules and documents, systems across several countries.','This is our big advantage over other providers: we don\'t design solutions for the local market only, but so that they keep working when the business grows across borders.'],
@@ -310,7 +313,7 @@ document.documentElement.lang=l;
 document.getElementById('hbtn').textContent=t.hbtn;
 document.getElementById('nav').innerHTML=t.nav.map(n=>'<a href="#'+n[0]+'">'+esc(n[1])+'</a>').join('');
 document.getElementById('app').innerHTML=
-'<section class="band hero"><div class="wrap"><div class="hero-top"><div><p class="kick">'+esc(t.kick)+'</p><h1 aria-label="'+esc(t.h1)+'"><span class="tw" id="tw" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span></h1><p class="lead">'+esc(t.lead)+'</p><div class="cta-row"><a class="btn" href="'+M+'">'+esc(t.cta1)+' →</a><a class="btn ghost" href="#storitve">'+esc(t.cta2)+'</a></div></div><div class="chatbox glass" role="img" aria-label="'+esc(t.chatL)+'"><div class="chat-h"><i></i>'+esc(t.chatT)+'</div><div class="chat-b" id="chat" aria-hidden="true"></div></div></div>'+
+'<section class="band hero"><div class="wrap"><div class="hero-top"><div><p class="kick">'+esc(t.kick)+'</p><h1 aria-label="'+esc(t.h1)+'"><span class="tw" id="tw" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span></h1><p class="lead">'+esc(t.lead)+'</p><div class="cta-row"><a class="btn" href="'+M+'">'+esc(t.cta1)+' →</a><a class="btn ghost" href="#storitve">'+esc(t.cta2)+'</a></div><a class="demo" href="odprte-postavke/"><i></i>'+esc(t.demo)+' →</a></div><div class="chatbox glass" role="img" aria-label="'+esc(t.chatL)+'"><div class="chat-h"><i></i>'+esc(t.chatT)+'</div><div class="chat-b" id="chat" aria-hidden="true"></div></div></div>'+
 '<div class="route" aria-hidden="true"><span class="dot"></span>'+t.route.map((r,i)=>'<div class="node'+(i==1?' core':'')+'"><h3>'+esc(r[0])+'</h3><ul>'+r[1].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('')+'</div></div></section>'+
 '<section class="band zone"><div class="wrap intl"><div><h2>'+esc(t.intlH)+'</h2>'+t.intl.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div><div class="facts">'+t.facts.map(f=>'<div class="fact"><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>').join('')+'</div></div></section>'+
 '<section class="band" id="zakaj"><div class="wrap why"><h2>'+esc(t.whyH)+'</h2><div class="txt"><p>'+esc(t.why)+'</p><p class="quote">'+esc(t.quote)+'</p></div></div></section>'+
