@@ -11,753 +11,325 @@
   gtag('config', 'G-K485JF1MBR');
 </script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070914">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>FOTRA :: AI</title>
 <meta name="description" content="AI rešitve po meri za podjetja: AI agenti, avtomatizacija procesov, e-pošta, dokumenti, ponudbe, povezave z ERP in CRM, chatboti, analitika in glasovni asistenti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+/* VOICE work: a calm, confident business page for SMEs
+   IDEA an engineering datasheet: exact panels, one cobalt blue that grows out of the old DOS blue
+   PICTURE the integration route: your systems -> AI core -> results, with a token travelling the line
+   COLOUR white ground, ink #0b1020, cobalt #1240e0 leading, pale #eef2ff zones, one yellow accent kept from the old site
+   TYPE Space Grotesk 600 headings + Inter 17px text
+   LAYOUT laptop: slim header, cobalt hero with title left and route diagram full width beneath; phone: title, diagram stacked vertically, buttons */
+:root{color-scheme:dark;--bg:#070914;--ink:#eef0ff;--soft:#a2a9c8;--line:rgba(160,170,255,.13);--zone:rgba(14,18,44,.72);--card:rgba(255,255,255,.045);--blue:#8b9bff;--blue-ink:#ffffff;--hero:transparent;--accent:#ffe14d;--v:#8b5cf6;--b:#3b82f6;--c:#22d3ee;--grad:linear-gradient(120deg,#8b5cf6,#3b82f6 55%,#22d3ee);--glow:0 0 0 1px rgba(139,92,246,.35),0 8px 30px rgba(99,102,241,.45);--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.zone{background:var(--zone)}
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11}
+.bar{display:flex;align-items:center;gap:24px;height:64px}
+.logo{font:700 20px "Space Grotesk",sans-serif;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--blue);color:#fff;font-style:normal;font-size:14px}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{text-decoration:none;font-size:15px;color:var(--soft);font-weight:500}
+nav a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:600 13px Inter,sans-serif;border:0;background:none;color:var(--soft);padding:6px 11px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 16px Inter,sans-serif;text-decoration:none;padding:14px 22px;border-radius:10px;background:var(--accent);color:#0b1020;white-space:nowrap}
+.btn:hover{filter:brightness(.95)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.btn.sm{padding:9px 16px;font-size:14px;background:var(--blue);color:#fff}
+/* hero */
+.hero{background:var(--hero);color:#fff}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);max-width:11ch}
+.kick{font-weight:600;color:var(--accent);margin-bottom:18px;font-size:16px}
+.hero .lead{font-size:clamp(17px,1.5vw,19px);color:rgba(255,255,255,.86);max-width:52ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* route picture */
+.route{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,1fr);gap:56px;margin-top:clamp(40px,5vw,64px)}
+.route::before{content:"";position:absolute;left:8%;right:8%;top:50%;height:2px;background:rgba(255,255,255,.35)}
+.dot{position:absolute;top:calc(50% - 6px);left:8%;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgba(255,225,77,.25);animation:go 5s ease-in-out infinite}
+@keyframes go{0%{left:8%}50%{left:calc(92% - 12px)}100%{left:8%}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none;left:calc(50% - 6px)}}
+.node{position:relative;z-index:1;background:color-mix(in srgb,#fff 9%,var(--hero));border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:22px 22px 18px}
+.node.core{background:#fff;color:#0b1020;border-color:#fff}
+.node h3{font-size:18px;margin-bottom:12px}
+.node ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.node li{font-size:14px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.12);white-space:nowrap}
+.node.core li{background:#eef2ff;color:#1240e0;font-weight:500}
+/* sections */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:40px}
+.head h2{font-size:clamp(30px,3.6vw,44px)}
+.head p{color:var(--soft)}
+.intl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
+.intl h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:20px}
+.intl p+p{margin-top:14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.fact b{display:block;font:600 22px "Space Grotesk",sans-serif;color:var(--blue);margin-bottom:4px}
+.fact span{font-size:15px;color:var(--soft)}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.why h2{font-size:clamp(30px,3.6vw,44px)}
+.why .txt p+p{margin-top:16px}
+.quote{border-left:4px solid var(--blue);padding:4px 0 4px 20px;font-size:19px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.ic{width:44px;height:44px;border-radius:12px;background:var(--zone);color:var(--blue);display:grid;place-items:center}
+.ic svg{width:22px;height:22px}
+.card h3{font-size:20px}
+.card ul{margin:0;padding-left:18px;font-size:15px;color:var(--soft)}
+.card li+li{margin-top:3px}
+.ex{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.ex b{color:var(--blue);font-weight:600}
+.ind{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,18em) minmax(0,1fr);gap:4px 32px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row b{font:600 18px "Space Grotesk",sans-serif}
+.row span{color:var(--soft)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-top:56px}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:600 17px "Space Grotesk",sans-serif}
+.steps li::after{content:"";position:absolute;top:20px;left:52px;right:-4px;height:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font:600 18px "Space Grotesk",sans-serif;margin-bottom:4px}
+.steps span{color:var(--soft);font-size:15px}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:56px}
+.faq h2{font-size:clamp(30px,3.6vw,44px)}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:600;font-size:18px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:24px;font-weight:400;color:var(--blue)}
+details[open] summary::after{content:"–"}
+details p{padding:0 40px 20px 0;color:var(--soft)}
+.tech{margin-top:28px;font-size:15px;color:var(--soft)}
+.end{background:var(--hero);color:#fff;text-align:left}
+.end-in{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:32px;align-items:center}
+.end h2{font-size:clamp(32px,4.4vw,54px);margin-bottom:14px}
+.end p{color:rgba(255,255,255,.86);max-width:50ch}
+.mail{display:block;margin-top:10px;font-size:15px;color:rgba(255,255,255,.75);text-align:center}
+footer{padding-block:28px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+/* ===== AI neon plast ===== */
+body{background:radial-gradient(1200px 700px at 85% -10%,rgba(139,92,246,.22),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgba(34,211,238,.12),transparent 60%),var(--bg);background-attachment:fixed}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.7}
+header{background:rgba(7,9,20,.7)}
+.logo i{background:var(--grad);box-shadow:0 0 18px rgba(139,92,246,.55)}
+.lang button[aria-pressed=true]{background:#eef0ff;color:#070914}
+.btn{background:var(--grad);color:#fff;box-shadow:var(--glow);transition:box-shadow .2s,transform .2s}
+.btn:hover{filter:none;transform:translateY(-1px);box-shadow:0 0 0 1px rgba(139,92,246,.5),0 10px 40px rgba(99,102,241,.7)}
+.btn.ghost{background:rgba(255,255,255,.04);color:#fff;box-shadow:inset 0 0 0 1px rgba(160,170,255,.35)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px rgba(160,170,255,.7),0 0 24px rgba(99,102,241,.35)}
+.btn.sm{background:var(--grad);box-shadow:var(--glow)}
+.zone{background:linear-gradient(180deg,rgba(14,18,44,.55),rgba(14,18,44,.75));border-block:1px solid var(--line)}
+.kick{font:500 14px var(--mono);color:var(--c);letter-spacing:.02em}
+.hero{color:#fff;background:transparent}
+.hero h1{max-width:none;min-height:2.2em}
+.hero h1 .tw{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.caret{display:inline-block;width:.08em;height:.9em;margin-left:.06em;vertical-align:-.08em;background:var(--c);box-shadow:0 0 12px var(--c);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero .lead{margin-top:22px;color:var(--soft)}
+.hero-top{align-items:start}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(160,170,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+.chatbox{border-radius:20px;overflow:hidden}
+.chat-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font:500 13px var(--mono);color:var(--soft)}
+.chat-h i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e}
+.chat-b{display:flex;flex-direction:column;gap:12px;padding:18px;min-height:340px}
+.msg{max-width:86%;padding:11px 15px;border-radius:16px;font-size:15px;line-height:1.5;animation:pop .35s ease both}
+.msg.u{align-self:flex-end;background:rgba(255,255,255,.09);border-bottom-right-radius:5px}
+.msg.a{align-self:flex-start;background:linear-gradient(135deg,rgba(139,92,246,.28),rgba(59,130,246,.22));border:1px solid rgba(139,92,246,.35);border-bottom-left-radius:5px}
+.msg.a small{display:block;font:500 11px var(--mono);color:var(--c);margin-bottom:4px}
+.msg code{font:500 13px var(--mono);color:#c7d2fe}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06)}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--soft);animation:td 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes td{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.route::before{background:linear-gradient(90deg,rgba(139,92,246,.6),rgba(34,211,238,.6))}
+.dot{background:var(--c);box-shadow:0 0 0 6px rgba(34,211,238,.18),0 0 18px var(--c)}
+.node{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border-color:rgba(160,170,255,.2);backdrop-filter:blur(10px)}
+.node.core{background:linear-gradient(140deg,rgba(139,92,246,.55),rgba(59,130,246,.5));color:#fff;border-color:rgba(160,170,255,.5);box-shadow:0 0 40px rgba(99,102,241,.45)}
+.node.core li{background:rgba(255,255,255,.16);color:#fff}
+.node li{font-family:var(--mono);font-size:12.5px}
+.card,.fact{background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.015));border:1px solid rgba(160,170,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:border-color .2s,box-shadow .2s,transform .2s}
+.card:hover{border-color:rgba(139,92,246,.5);box-shadow:0 0 0 1px rgba(139,92,246,.25),0 18px 50px rgba(79,70,229,.25);transform:translateY(-2px)}
+.ic{background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(34,211,238,.18));color:#c7d2fe;box-shadow:inset 0 0 0 1px rgba(160,170,255,.25)}
+.sav{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.2)}
+.sav span{font:500 11px var(--mono);color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.sav b{font:600 18px var(--mono);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.fact b{font-family:var(--mono);font-size:18px;color:var(--c)}
+.ex b{color:var(--c)}
+.quote{border-left:3px solid;border-image:var(--grad) 1}
+.steps li::before{background:var(--grad);box-shadow:0 0 18px rgba(99,102,241,.6);font-family:var(--mono)}
+.steps li::after{background:linear-gradient(90deg,rgba(139,92,246,.5),rgba(34,211,238,.2))}
+.row b{color:#fff}
+summary::after{color:var(--c)}
+.tech{font-family:var(--mono);font-size:13px}
+.end{background:radial-gradient(800px 400px at 80% 0%,rgba(139,92,246,.35),transparent 70%),radial-gradient(600px 300px at 0% 100%,rgba(34,211,238,.18),transparent 70%),rgba(10,12,30,.8);border-top:1px solid var(--line)}
+.mail{font-family:var(--mono)}
+footer{background:rgba(7,9,20,.8)}
+@media(max-width:820px){.chat-b{min-height:300px}.hero h1{min-height:0}}
+@media (prefers-reduced-motion:reduce){.caret,.typing span,.msg{animation:none}.card:hover,.btn:hover{transform:none}}
 
-  :root{
-    --dos-blue: #0000AA;
-    --dos-blue-dark: #000077;
-    --cyan: #55FFFF;
-    --cyan-dim: #00AAAA;
-    --white: #FFFFFF;
-    --yellow: #FFFF55;
-    --grey: #AAAAAA;
-    --black: #000000;
-    --maxw: 1180px;
-  }
-
-  *{ box-sizing:border-box; }
-
-  html,body{
-    margin:0;
-    padding:0;
-    width:100%;
-    background: var(--dos-blue);
-    color: var(--white);
-    font-family: 'VT323', monospace;
-  }
-
-  body{
-    height:100svh;
-    display:flex;
-    align-items:stretch;
-    justify-content:stretch;
-    padding:0;
-  }
-
-  /* .screen itself fills the viewport, so its border sits right at the
-     edge — a single frame, exactly like fotra.net / jadranje.fotra.net /
-     norway.fotra.net, instead of a smaller centered box plus an overlay. */
-  .screen{
-    width:100%;
-    height:100%;
-    max-width:none;
-    border: 6px double var(--cyan);
-    background: var(--dos-blue);
-    padding: clamp(1rem, 4vw, 1.8rem) clamp(1.2rem, 4vw, 2.2rem) clamp(1.4rem, 4vw, 2rem);
-    display:flex;
-    flex-direction:column;
-    justify-content:flex-start;
-    overflow-y:auto;
-  }
-
-  /* Content column matches jadranje.fotra.net / norway.fotra.net (--maxw),
-     so text/media don't stretch edge-to-edge on very wide screens. */
-  .screen > *{ width:100%; max-width: var(--maxw); margin-left:auto; margin-right:auto; }
-
-  /* The divider still reaches the frame edge (cancels .screen's own side
-     padding); its content is re-centered at --maxw via .titlebar-inner. */
-  .titlebar{
-    /* width must stay auto: an explicit width alongside explicit left+right
-       margins is an over-constrained box, and browsers resolve that by
-       silently discarding margin-right (LTR) — which quietly cancelled the
-       right side of this exact fix. auto lets both margins be honored. */
-    width:auto;
-    max-width:none;
-    text-align:center;
-    border-bottom: 2px solid var(--cyan-dim);
-    margin: 0 calc(-1 * clamp(1.2rem, 4vw, 2.2rem));
-    padding-bottom: 0.9rem;
-  }
-  .titlebar-inner{
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: 0 clamp(1.2rem, 4vw, 2.2rem);
-    position:relative;
-  }
-
-  .titlebar-controls{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap: 4px;
-    margin-top: 0.9rem;
-  }
-
-  .lang-toggle{
-    display:flex;
-  }
-
-  .lang-btn{
-    font-family:'VT323', monospace;
-    background: var(--dos-blue);
-    color: var(--cyan);
-    border: none;
-    padding: 0.2rem 0.6rem;
-    font-size: clamp(0.95rem, 3vw, 1.15rem);
-    cursor:pointer;
-    letter-spacing: 0.05em;
-  }
-
-  /* Only the language you can switch TO is shown — the current one stays
-     in the DOM (for the click handler / a11y) but hidden. */
-  .lang-btn.active{
-    display:none;
-  }
-
-  .icon-links{
-    display:inline-flex;
-    align-items:center;
-    gap:14px;
-  }
-
-  .icon-links a{
-    display:inline-flex;
-    color: var(--cyan);
-    text-decoration:none;
-    transition: color .15s ease, transform .15s ease;
-  }
-
-  .icon-links a svg{ width:20px; height:20px; flex:none; }
-
-  .icon-links a:hover, .icon-links a:focus-visible{ color: var(--yellow); transform:translateY(-1px); }
-
-  .ascii-title{
-    font-size: clamp(2.2rem, 9vw, 3.2rem);
-    line-height:1;
-    letter-spacing: 0.12em;
-    color: var(--yellow);
-    text-shadow: 0 0 6px rgba(255,255,85,0.5);
-    margin: 0 0 0.35rem;
-  }
-
-  .sub{
-    font-size: clamp(1rem, 3vw, 1.2rem);
-    color: var(--cyan);
-    letter-spacing: 0.08em;
-    margin:0;
-  }
-
-  .body-text{
-    font-size: 1.25rem;
-    line-height: 1.5;
-    color: var(--white);
-    margin-top: 0;
-    margin-bottom: 1rem;
-  }
-
-  .body-text .blink{
-    color: var(--yellow);
-  }
-
-  .body-text.highlight{
-    color: var(--cyan);
-    border-left: 3px solid var(--cyan-dim);
-    padding-left: 0.8em;
-  }
-
-  /* Content band: full-bleed dark blue behind the body text — same
-     edge-to-edge trick as .titlebar (cancels .screen's side padding,
-     re-centers its content at --maxw via .content-band-inner). */
-  .content-band{
-    width:auto;
-    max-width:none;
-    margin: 0 calc(-1 * clamp(1.2rem, 4vw, 2.2rem));
-    padding: 0;
-    background: var(--dos-blue-dark);
-  }
-  .content-band-inner{
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: 1.3rem clamp(1.2rem, 4vw, 2.2rem) 0.3rem;
-  }
-
-  /* Statusbar goes back to the light blue, alternating against the dark
-     content band above it — same edge-to-edge trick as .titlebar. */
-  .statusbar{
-    width:auto;
-    max-width:none;
-    margin: 0 calc(-1 * clamp(1.2rem, 4vw, 2.2rem)) calc(-1 * clamp(1.4rem, 4vw, 2rem));
-    padding: 0.9rem 0 clamp(1.4rem, 4vw, 2rem);
-    border-top: 2px solid var(--cyan-dim);
-    background: var(--dos-blue);
-  }
-  .statusbar-inner{
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: 0 clamp(1.2rem, 4vw, 2.2rem);
-    font-size: clamp(1rem, 3vw, 1.2rem);
-    color: var(--grey);
-  }
-
-  .foot-email{ display:block; color: var(--grey); text-decoration:none; letter-spacing:.03em; margin-bottom:.7rem; transition: color .15s ease; }
-  .foot-email:hover, .foot-email:focus-visible{ color: var(--yellow); }
-
-  .term-log{ display:flex; flex-direction:column; gap:2px; max-height:7.4em; overflow-y:auto; margin-bottom:.5rem; }
-  .term-log div{ white-space:pre-wrap; word-break:break-word; }
-  .term-line{ display:flex; align-items:center; gap: 0.5rem; cursor: text; }
-  .term-input{
-    flex:1; min-width:0; background:transparent; border:none; outline:none; padding:0;
-    color: var(--white); font-family:'VT323', monospace; font-size: inherit; caret-color: var(--white);
-  }
-  .term-input::placeholder{ color: var(--grey); opacity:.85; }
-
-  /* ---------- SNAKE overlay (BACK / SNAKE terminal commands) ---------- */
-  .snake-overlay{
-    position:fixed; inset:0; z-index:2000;
-    background: rgba(0,0,20,0.94);
-    display:none; align-items:center; justify-content:center; padding: 24px;
-  }
-  .snake-overlay:not([hidden]){ display:flex; }
-  .snake-box{
-    position:relative;
-    width:100%; max-width: 360px;
-    border: 6px double var(--cyan);
-    background: var(--dos-blue);
-    padding: clamp(1rem, 4vw, 1.8rem);
-    text-align:center;
-  }
-  .snake-titlebar{
-    border-bottom: 2px solid var(--cyan-dim);
-    padding-bottom: 0.7rem;
-    margin-bottom: 1rem;
-  }
-  .snake-title{
-    font-size: clamp(1.8rem, 7vw, 2.6rem); line-height:1; letter-spacing:.1em;
-    color: var(--yellow); text-shadow: 0 0 6px rgba(255,255,85,.5); margin:0 0 .3rem;
-  }
-  .snake-score{ font-size: clamp(1rem, 3vw, 1.2rem); color: var(--cyan); margin:0; }
-  .canvas-wrap{ display:flex; justify-content:center; padding: .4rem 0; }
-  #snakeCanvas{
-    background: var(--black); border: 3px double var(--cyan);
-    width: min(100%, 260px); height:auto; aspect-ratio: 1/1; image-rendering: pixelated;
-  }
-  .dpad{
-    display:grid; grid-template-columns: repeat(3, clamp(44px, 12vw, 54px)); grid-template-rows: repeat(3, clamp(44px, 12vw, 54px));
-    gap: 12px; justify-content:center; width:100%; margin: 1rem auto 0; -webkit-user-select:none; user-select:none;
-  }
-  .dpad-btn{
-    font-family:'VT323', monospace; background: var(--dos-blue); color: var(--cyan);
-    border: 2px solid var(--cyan); font-size: clamp(1.3rem, 5vw, 1.7rem); line-height:1;
-    display:flex; align-items:center; justify-content:center; cursor:pointer; touch-action: manipulation;
-  }
-  .dpad-up{ grid-column:2; grid-row:1; } .dpad-left{ grid-column:1; grid-row:2; }
-  .dpad-right{ grid-column:3; grid-row:2; } .dpad-down{ grid-column:2; grid-row:3; }
-  .dpad-btn:active{ background: var(--cyan); color: var(--black); }
-  .snake-status{
-    margin-top: 1rem; padding-top: .8rem; border-top: 2px solid var(--cyan-dim);
-    font-size: clamp(.9rem, 3vw, 1.1rem); color: var(--grey);
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:.4rem;
-  }
-  .snake-close{
-    position:absolute; top:0; right:0; background:none; border:none; color: var(--cyan);
-    font-family:'VT323', monospace; font-size: 1.4rem; cursor:pointer; line-height:1; padding:.2rem .4rem;
-  }
-  .snake-close:hover{ color: var(--yellow); }
-
-  /* ---------- New AI presentation sections ---------- */
-  .tagline{ color: var(--cyan); font-size: clamp(1rem, 3vw, 1.2rem); letter-spacing:.06em; margin: 0 0 1rem; }
-  .sec-title{
-    font-family:'VT323', monospace; font-weight:normal;
-    font-size: clamp(1.6rem, 5vw, 2.1rem); line-height:1.1; letter-spacing:.08em;
-    color: var(--yellow); text-shadow: 0 0 6px rgba(255,255,85,0.35);
-    margin: 2.4rem 0 1rem; padding-bottom:.35rem; border-bottom: 2px dashed var(--cyan-dim);
-    scroll-margin-top: 1rem;
-  }
-  .toc{ display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; margin: 1.4rem 0 .5rem; font-size: 1.2rem; }
-  .toc a{ color: var(--cyan); text-decoration:none; }
-  .toc a:hover, .toc a:focus-visible{ color: var(--yellow); }
-
-  .diagram{
-    display:grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);
-    align-items:center; gap:.8rem; margin: 1.6rem 0 1rem;
-  }
-  .dg-col{ border: 3px double var(--cyan-dim); background: var(--dos-blue); padding:.7rem .9rem; height:100%; }
-  .dg-core{ border-color: var(--yellow); background: var(--black); }
-  .dg-h{ margin:0 0 .4rem; color: var(--yellow); letter-spacing:.08em; font-size:1.3rem; }
-  .dg-col ul{ list-style:none; margin:0; padding:0; font-size:1.2rem; line-height:1.35; }
-  .dg-col li::before{ content:"\25A0  "; color: var(--cyan-dim); }
-  .dg-core li::before{ content:"> "; color: var(--yellow); }
-  .dg-arrow{ color: var(--cyan); font-size:1.6rem; }
-  .flow{ display:inline-block; animation: flow 1.4s steps(4) infinite; }
-  @keyframes flow{ 0%{ opacity:.25; } 50%{ opacity:1; } 100%{ opacity:.25; } }
-  @media (max-width: 760px){
-    .diagram{ grid-template-columns: minmax(0,1fr); }
-    .dg-arrow{ text-align:center; transform: rotate(90deg); line-height:1; }
-  }
-
-  .grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap:1rem; }
-  .card{ border: 3px double var(--cyan-dim); background: var(--dos-blue); padding: .9rem 1rem 1rem; min-width:0; }
-  .card h3{ margin:0 0 .5rem; font-weight:normal; color: var(--cyan); font-size:1.45rem; letter-spacing:.05em; line-height:1.1; }
-  .card .num{ color: var(--yellow); }
-  .card p{ margin:0 0 .6rem; font-size:1.2rem; line-height:1.35; }
-  .card ul{ list-style:none; margin:0 0 .7rem; padding:0; font-size:1.15rem; line-height:1.35; }
-  .card li{ padding-left:1.2em; text-indent:-1.2em; }
-  .card li::before{ content:"> "; color: var(--yellow); }
-  .card .ex{ margin:0; padding-top:.5rem; border-top: 1px dashed var(--cyan-dim); color: var(--grey); }
-  .card .ex b{ color: var(--white); font-weight:normal; }
-
-  .ind{ border-top: 1px dashed var(--cyan-dim); }
-  .ind-row{ display:grid; grid-template-columns: minmax(0, 17em) minmax(0,1fr); gap:.3rem 1.2rem; padding:.55rem 0; border-bottom: 1px dashed var(--cyan-dim); font-size:1.2rem; line-height:1.35; }
-  .ind-t{ color: var(--cyan); letter-spacing:.05em; }
-  @media (max-width: 600px){ .ind-row{ grid-template-columns: minmax(0,1fr); } }
-
-  .steps{ list-style:none; counter-reset: st; margin:0; padding:0; display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap:.8rem; }
-  .steps li{ counter-increment: st; border-left: 3px solid var(--yellow); padding: .2rem 0 .2rem .8rem; font-size:1.2rem; line-height:1.35; }
-  .steps li::before{ content: counter(st, decimal-leading-zero); display:block; color: var(--yellow); font-size:1.8rem; line-height:1; }
-  .st-t{ display:block; color: var(--cyan); letter-spacing:.05em; }
-
-  .faq details{ border-bottom: 1px dashed var(--cyan-dim); padding:.5rem 0; font-size:1.25rem; }
-  .faq summary{ cursor:pointer; color: var(--cyan); list-style:none; }
-  .faq summary::-webkit-details-marker{ display:none; }
-  .faq summary::before{ content:"[+] "; color: var(--yellow); }
-  .faq details[open] summary::before{ content:"[-] "; }
-  .faq details p{ margin:.4rem 0 .2rem 2.1em; line-height:1.4; }
-
-  .tech{ margin-top:1.8rem; color: var(--grey); }
-  .cta{ border: 6px double var(--yellow); background: var(--black); padding: 1.1rem 1.2rem 1.3rem; margin: 1.4rem 0 1.4rem; scroll-margin-top:1rem; }
-  .cta-t{ margin:0 0 .5rem; font-weight:normal; color: var(--yellow); font-size: clamp(1.6rem, 5vw, 2.1rem); letter-spacing:.08em; line-height:1.1; }
-  .cta p{ margin:0 0 .9rem; font-size:1.25rem; line-height:1.4; }
-  .cta-btn{ display:inline-block; color: var(--black); background: var(--cyan); padding:.25rem .8rem; font-size:1.4rem; text-decoration:none; }
-  .cta-btn:hover, .cta-btn:focus-visible{ background: var(--yellow); }
-  @media (prefers-reduced-motion: reduce){ .flow{ animation:none; } }
-  .intl{ border: 3px double var(--yellow); background: var(--dos-blue); padding: .9rem 1.1rem .4rem; margin: 1.2rem 0 .6rem; }
-  .intl-t{ margin:0 0 .5rem; font-weight:normal; color: var(--yellow); font-size: clamp(1.4rem, 4.5vw, 1.8rem); letter-spacing:.08em; line-height:1.1; }
-  .intl p{ margin:0 0 .6rem; font-size:1.25rem; line-height:1.4; }
-
-  .prompt{ color: var(--white); }
-
-  .cursor{
-    display:inline-block;
-    width: 0.55em;
-    background: var(--white);
-    animation: blink 1s steps(1) infinite;
-    margin-left: 2px;
-  }
-
-  .cursor::after{ content:"\00a0"; }
-
-  @keyframes blink{
-    0%,49%{ opacity:1; }
-    50%,100%{ opacity:0; }
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    .cursor{ animation:none; }
-  }
+@media(max-width:980px){nav{display:none}.bar .lang{margin-left:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:0 0 0 60px;min-height:40px}.steps li::after{display:none}}
+@media(max-width:820px){.hero-top,.head,.intl,.why,.faq,.end-in{grid-template-columns:minmax(0,1fr);gap:24px}.route{grid-template-columns:minmax(0,1fr);gap:28px}.route::before{left:50%;right:auto;top:6%;bottom:6%;width:2px;height:auto}.dot{left:calc(50% - 6px);top:6%;animation-name:gov}@keyframes gov{0%{top:6%}50%{top:calc(94% - 12px)}100%{top:6%}}.mail{text-align:left}}
+@media(max-width:600px){.grid,.facts{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.bar .btn{display:none}body{font-size:16px}}
 </style>
 </head>
 <body>
-
-  <div class="screen">
-    <div class="titlebar">
-      <div class="titlebar-inner">
-        <p class="ascii-title">AI</p>
-        <p class="sub" data-sl="NIČ VEČ KAKO, AMPAK KAJ!" data-en="NO MORE HOW, ONLY WHAT!">NIČ VEČ KAKO, AMPAK KAJ!</p>
-        <div class="titlebar-controls">
-          <div class="icon-links">
-            <a class="home-btn" href="https://fotra.net/" aria-label="fotra.net" title="fotra.net">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-5h4v5h4a1 1 0 0 0 1-1v-9"/></svg>
-            </a>
-            <a class="email-btn" href="mailto:info@fotra.net" aria-label="info@fotra.net" title="info@fotra.net">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-            </a>
-          </div>
-          <div class="lang-toggle" role="group" aria-label="Language">
-            <button type="button" class="lang-btn active" data-lang="sl">SI</button>
-            <button type="button" class="lang-btn" data-lang="en">EN</button>
-          </div>
-        </div>
-      </div>
+<canvas id="net" aria-hidden="true"></canvas>
+<header>
+  <div class="wrap bar">
+    <a class="logo" id="home" href="https://fotra.net/"><i>AI</i>FOTRA</a>
+    <nav id="nav"></nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-l="sl" aria-pressed="true">SL</button>
+      <button type="button" data-l="en" aria-pressed="false">EN</button>
     </div>
-
-    <div class="content-band">
-      <div class="content-band-inner">
-<div class="lang-block" data-block="sl">
-<p class="tagline">AI REŠITVE PO MERI ZA PODJETJA</p>
-<p class="body-text">Pri načrtovanju rešitev ni več v ospredju, kako je nekaj tehnično izvedeno, temveč kaj podjetje dejansko potrebuje - za tehnično izvedbo poskrbijo AI orodja. Ne ostanemo pri delavnicah o ChatGPT: v vaše poslovanje vgradimo delujoče AI agente, avtomatizacije in povezave med programi, ki jih že uporabljate.</p>
-<div class="intl"><h2 class="intl-t">IZKUŠNJE Z MEDNARODNIM POSLOVANJEM</h2><p>Za nami je več integracij v podjetjih, ki poslujejo mednarodno. Poznamo izzive, ki jih ima podjetje s tujimi kupci in partnerji: več jezikov in valut, različna davčna pravila in dokumenti, sistemi v več državah.</p><p>To je naša velika prednost pred ostalimi ponudniki: rešitve ne zasnujemo le za lokalni trg, ampak tako, da delujejo tudi, ko podjetje raste čez mejo.</p></div>
-<div class="diagram" aria-hidden="true">
-  <div class="dg-col"><p class="dg-h">VAŠI SISTEMI</p><ul><li>ERP / knjigovodstvo</li><li>CRM / prodaja</li><li>E-pošta</li><li>Dokumenti in računi</li><li>Spletna stran</li><li>Excel / baze</li></ul></div>
-  <div class="dg-arrow"><span class="flow">&gt;&gt;&gt;</span></div>
-  <div class="dg-col dg-core"><p class="dg-h">AI JEDRO</p><ul><li>AI agenti</li><li>avtomatizacije</li><li>baza znanja</li><li>človek potrdi</li></ul></div>
-  <div class="dg-arrow"><span class="flow">&gt;&gt;&gt;</span></div>
-  <div class="dg-col"><p class="dg-h">REZULTAT</p><ul><li>ponudba v minutah</li><li>knjižen račun</li><li>odgovor stranki</li><li>poročilo v ponedeljek</li><li>odgovor iz vseh podatkov</li></ul></div>
-</div>
-<nav class="toc"><a href="#zakaj-sl">[1] ZAKAJ</a><a href="#storitve-sl">[2] STORITVE</a><a href="#panoge-sl">[3] PANOGE</a><a href="#postopek-sl">[4] POSTOPEK</a><a href="#vprasanja-sl">[5] VPRAŠANJA</a><a href="#kontakt-sl">[6] KONTAKT</a></nav>
-<h2 class="sec-title" id="zakaj-sl">ZAKAJ IMPLEMENTACIJA PO MERI</h2>
-<p class="body-text">Večina AI ponudbe v regiji so uvodne delavnice. Mi rešitev načrtujemo, izdelamo, povežemo z vašimi sistemi in jo vzdržujemo, tako da sisteme, podatke in procese povežemo v en sam sistem, ki deluje kot celota.</p>
-<p class="body-text highlight">Obstoječih aplikacij in procesov ni treba spreminjati: vsaka nova potreba se vgradi v že delujoč sistem. Manj administracije, podatki pa dostopni kadarkoli in kjerkoli.</p>
-<h2 class="sec-title" id="storitve-sl">KAJ LAHKO INTEGRIRAMO</h2><p class="body-text">Vsako področje lahko uvedemo samostojno ali kot del celote.</p><div class="grid">
-<article class="card"><h3><span class="num">01</span> AI AGENTI</h3><p>Digitalni sodelavci, ki samostojno opravijo zaključeno nalogo in rezultat pošljejo v potrditev.</p><ul><li>prodaja, nabava, administracija, podpora</li><li>delo v več programih hkrati</li><li>pomembne odločitve potrdi človek</li></ul><p class="ex"><b>Primer:</b> agent prebere povpraševanje, preveri zalogo in cenik v ERP ter pripravi osnutek ponudbe.</p></article>
-<article class="card"><h3><span class="num">02</span> AVTOMATIZACIJA PROCESOV</h3><p>Ponavljajoče se ročno delo prenesemo na sistem.</p><ul><li>prenos podatkov brez pretipkavanja</li><li>opomniki, roki, odobritve</li><li>sprožilci iz e-pošte, obrazcev in koledarja</li></ul><p class="ex"><b>Primer:</b> nova stranka iz obrazca se vpiše v CRM, odpre se mapa projekta, prodajalec dobi nalogo.</p></article>
-<article class="card"><h3><span class="num">03</span> E-POŠTA</h3><p>Predal, ki se razvrsti sam, in odgovori, pripravljeni vnaprej.</p><ul><li>razvrščanje po vrsti in nujnosti</li><li>osnutki odgovorov v vašem slogu in tujih jezikih</li><li>izluščenje naročil in reklamacij</li></ul><p class="ex"><b>Primer:</b> reklamacije gredo v servis z že izpolnjenim zapisom.</p></article>
-<article class="card"><h3><span class="num">04</span> DOKUMENTI, RAČUNI, PONUDBE</h3><p>AI prebere dokument kot človek in podatke vnese tja, kamor sodijo.</p><ul><li>prejeti računi in dobavnice v knjiženje</li><li>ponudbe in predračuni iz vašega cenika v minutah</li><li>pregled pogodb in dokumenti iz predlog</li></ul><p class="ex"><b>Primer:</b> prejeti PDF računi se preverijo proti naročilnici in pripravijo za knjiženje.</p></article>
-<article class="card"><h3><span class="num">05</span> POVEZAVE Z ERP IN CRM</h3><p>Programov ni treba menjati. Povežemo tiste, ki jih že imate.</p><ul><li>npr. Pantheon, Minimax, SAP Business One, Odoo, HubSpot</li><li>Microsoft 365, Google Workspace, spletne trgovine</li><li>vprašanja v naravnem jeziku nad vsemi viri</li></ul><p class="ex"><b>Primer:</b> &quot;Koliko smo letos prodali kupcu X?&quot; - odgovor iz ERP in CRM v nekaj sekundah.</p></article>
-<article class="card"><h3><span class="num">06</span> CHATBOTI IN GLAS</h3><p>Pomočnik za stranke 24 ur na dan in govor, ki postane zapis.</p><ul><li>chatbot na spletni strani, Messengerju, WhatsAppu</li><li>prepis in povzetek sestankov in klicev</li><li>glasovni vnos s terena</li></ul><p class="ex"><b>Primer:</b> vodja gradbišča narekuje dnevno poročilo, sistem ga shrani v projekt.</p></article>
-<article class="card"><h3><span class="num">07</span> BAZA ZNANJA</h3><p>Zaposleni vprašajo, AI odgovori iz vaše dokumentacije in navede vir.</p><ul><li>pravilniki, navodila, tehnična dokumentacija</li><li>hitrejše uvajanje novih sodelavcev</li><li>znanje ostane v podjetju</li></ul><p class="ex"><b>Primer:</b> serviser na terenu dobi postopek za stroj iz priročnika.</p></article>
-<article class="card"><h3><span class="num">08</span> ANALITIKA IN POROČILA</h3><p>Poročila brez ročnega dela v Excelu.</p><ul><li>samodejna tedenska in mesečna poročila</li><li>opozorila ob odstopanjih</li><li>napovedi prodaje in denarnega toka</li></ul><p class="ex"><b>Primer:</b> vsak ponedeljek vodstvo dobi povzetek prodaje in terjatev.</p></article>
-<article class="card"><h3><span class="num">09</span> IZOBRAŽEVANJE IN PODPORA</h3><p>Ekipa rešitev zna uporabljati in ji zaupa.</p><ul><li>delavnice na vaših primerih</li><li>pravila za varno rabo AI</li><li>vzdrževanje in nadgradnje</li></ul><p class="ex"><b>Primer:</b> po uvedbi praktično usposabljanje in navodila za vsak postopek.</p></article>
-</div>
-<h2 class="sec-title" id="panoge-sl">PO PANOGAH</h2><div class="ind">
-<div class="ind-row"><span class="ind-t">PROIZVODNJA</span><span class="ind-d">delovni nalogi, nabava, kakovost, dokumentacija</span></div>
-<div class="ind-row"><span class="ind-t">GRADBENIŠTVO IN OBRT</span><span class="ind-d">predračuni, gradbeni dnevniki, ponudbe</span></div>
-<div class="ind-row"><span class="ind-t">TURIZEM IN GOSTINSTVO</span><span class="ind-d">rezervacije, gostje v več jezikih, ocene</span></div>
-<div class="ind-row"><span class="ind-t">RAČUNOVODSTVO IN PISARNE</span><span class="ind-d">prejeti računi, e-računi, rokovniki</span></div>
-<div class="ind-row"><span class="ind-t">TRGOVINA</span><span class="ind-d">opisi izdelkov, zaloga, podpora kupcem</span></div>
-</div>
-<h2 class="sec-title" id="postopek-sl">KAKO POTEKA SODELOVANJE</h2><ol class="steps">
-<li><span class="st-t">POGOVOR</span><span class="st-d">kje se izgubi največ časa.</span></li>
-<li><span class="st-t">NAČRT</span><span class="st-d">predlog rešitev, strošek in korist.</span></li>
-<li><span class="st-t">PILOT</span><span class="st-d">ena rešitev v nekaj tednih, na vaših podatkih.</span></li>
-<li><span class="st-t">UVEDBA</span><span class="st-d">razširitev in usposabljanje.</span></li>
-<li><span class="st-t">PODPORA</span><span class="st-d">nove potrebe se vgradijo v sistem.</span></li>
-</ol>
-<h2 class="sec-title" id="vprasanja-sl">POGOSTA VPRAŠANJA</h2><div class="faq">
-<details><summary>Ali moramo zamenjati programe?</summary><p>Ne. Če program omogoča dostop do podatkov (vmesnik, baza ali izvoz), ga povežemo.</p></details>
-<details><summary>Ali je AI dovolj zanesljiv?</summary><p>Pomembne odločitve potrdi človek, rešitev pa pred uvedbo preizkusimo na vaših podatkih.</p></details>
-<details><summary>Koliko stane?</summary><p>Odvisno od obsega. Začnemo z manjšim pilotom, ki pokaže korist pred večjim vložkom.</p></details>
-<details><summary>Ali so na voljo spodbude?</summary><p>Občasno so na voljo razpisi in vavčerji za digitalizacijo. Pomagamo pripraviti tehnični del.</p></details>
-</div>
-<p class="body-text tech">Vse poizvedbe in integracije so narejene s pomočjo Claude, AI asistenta podjetja Anthropic.</p>
-<div class="cta" id="kontakt-sl"><h2 class="cta-t">ZAČNIMO Z ENIM PROCESOM</h2><p>Pišite nam, kaj vam vzame največ časa. Odgovorimo s predlogom prvega pilota.</p><a class="cta-btn" href="mailto:info@fotra.net?subject=AI">[ info@fotra.net ]</a></div>
-</div>
-<div class="lang-block" data-block="en" hidden>
-<p class="tagline">CUSTOM AI SOLUTIONS FOR BUSINESSES</p>
-<p class="body-text">When designing solutions, what matters is no longer how something is technically built, but what the business actually needs - the technical execution is handled by AI tools. We don&#x27;t stop at ChatGPT workshops: we build working AI agents, automations and connections between the programs you already use into your business.</p>
-<div class="intl"><h2 class="intl-t">EXPERIENCE WITH INTERNATIONAL BUSINESS</h2><p>We have several integrations behind us in companies that operate internationally. We know the challenges a business faces with foreign customers and partners: multiple languages and currencies, different tax rules and documents, systems across several countries.</p><p>This is our big advantage over other providers: we don&#x27;t design solutions for the local market only, but so that they keep working when the business grows across borders.</p></div>
-<div class="diagram" aria-hidden="true">
-  <div class="dg-col"><p class="dg-h">YOUR SYSTEMS</p><ul><li>ERP / accounting</li><li>CRM / sales</li><li>Email</li><li>Documents &amp; invoices</li><li>Website</li><li>Excel / databases</li></ul></div>
-  <div class="dg-arrow"><span class="flow">&gt;&gt;&gt;</span></div>
-  <div class="dg-col dg-core"><p class="dg-h">AI CORE</p><ul><li>AI agents</li><li>automations</li><li>knowledge base</li><li>human approves</li></ul></div>
-  <div class="dg-arrow"><span class="flow">&gt;&gt;&gt;</span></div>
-  <div class="dg-col"><p class="dg-h">RESULT</p><ul><li>quote in minutes</li><li>booked invoice</li><li>customer answered</li><li>Monday report</li><li>answer from all data</li></ul></div>
-</div>
-<nav class="toc"><a href="#zakaj-en">[1] WHY</a><a href="#storitve-en">[2] SERVICES</a><a href="#panoge-en">[3] INDUSTRIES</a><a href="#postopek-en">[4] PROCESS</a><a href="#vprasanja-en">[5] FAQ</a><a href="#kontakt-en">[6] CONTACT</a></nav>
-<h2 class="sec-title" id="zakaj-en">WHY CUSTOM IMPLEMENTATION</h2>
-<p class="body-text">Most AI offerings in the region are introductory workshops. We design the solution, build it, connect it to your systems and maintain it, joining systems, data and processes into one system that works as a whole.</p>
-<p class="body-text highlight">Existing applications and processes don&#x27;t need to change: every new need is built into the already-working system. Less administration, and data available anytime, anywhere.</p>
-<h2 class="sec-title" id="storitve-en">WHAT WE CAN INTEGRATE</h2><p class="body-text">Each area can be introduced on its own or as part of the whole.</p><div class="grid">
-<article class="card"><h3><span class="num">01</span> AI AGENTS</h3><p>Digital co-workers that complete a whole task on their own and send the result for approval.</p><ul><li>sales, purchasing, admin, support</li><li>work across several programs</li><li>a human approves important decisions</li></ul><p class="ex"><b>Example:</b> the agent reads an inquiry, checks stock and prices in the ERP and drafts a quote.</p></article>
-<article class="card"><h3><span class="num">02</span> PROCESS AUTOMATION</h3><p>Repetitive manual work moves to the system.</p><ul><li>data transfer without retyping</li><li>reminders, deadlines, approvals</li><li>triggers from email, forms and calendar</li></ul><p class="ex"><b>Example:</b> a new customer from a web form goes into the CRM, a project folder opens, sales gets a task.</p></article>
-<article class="card"><h3><span class="num">03</span> EMAIL</h3><p>An inbox that sorts itself and replies prepared in advance.</p><ul><li>sorting by type and urgency</li><li>draft replies in your style and other languages</li><li>extracting orders and complaints</li></ul><p class="ex"><b>Example:</b> complaints go to service with the record already filled in.</p></article>
-<article class="card"><h3><span class="num">04</span> DOCUMENTS, INVOICES, QUOTES</h3><p>AI reads a document like a person and puts the data where it belongs.</p><ul><li>received invoices and delivery notes to bookkeeping</li><li>quotes from your price list in minutes</li><li>contract review and documents from templates</li></ul><p class="ex"><b>Example:</b> received PDF invoices are matched to the purchase order and prepared for booking.</p></article>
-<article class="card"><h3><span class="num">05</span> ERP &amp; CRM INTEGRATION</h3><p>No need to switch programs. We connect the ones you have.</p><ul><li>e.g. Pantheon, Minimax, SAP Business One, Odoo, HubSpot</li><li>Microsoft 365, Google Workspace, online shops</li><li>plain-language questions across all sources</li></ul><p class="ex"><b>Example:</b> &quot;How much did we sell to customer X this year?&quot; - answered from ERP and CRM in seconds.</p></article>
-<article class="card"><h3><span class="num">06</span> CHATBOTS &amp; VOICE</h3><p>A customer assistant 24 hours a day, and speech that becomes a record.</p><ul><li>chatbot on your website, Messenger, WhatsApp</li><li>meeting and call transcripts and summaries</li><li>voice entry from the field</li></ul><p class="ex"><b>Example:</b> a site manager dictates the daily report; the system files it in the project.</p></article>
-<article class="card"><h3><span class="num">07</span> KNOWLEDGE BASE</h3><p>Staff ask, AI answers from your documentation and cites the source.</p><ul><li>policies, manuals, technical docs</li><li>faster onboarding</li><li>knowledge stays in the company</li></ul><p class="ex"><b>Example:</b> a field technician gets the machine procedure from the manual.</p></article>
-<article class="card"><h3><span class="num">08</span> ANALYTICS &amp; REPORTS</h3><p>Reports without manual Excel work.</p><ul><li>automatic weekly and monthly reports</li><li>alerts on deviations</li><li>sales and cash-flow forecasts</li></ul><p class="ex"><b>Example:</b> every Monday management gets a summary of sales and receivables.</p></article>
-<article class="card"><h3><span class="num">09</span> TRAINING &amp; SUPPORT</h3><p>The team knows how to use the solution and trusts it.</p><ul><li>workshops on your own cases</li><li>rules for safe AI use</li><li>maintenance and upgrades</li></ul><p class="ex"><b>Example:</b> hands-on training and instructions for each procedure after rollout.</p></article>
-</div>
-<h2 class="sec-title" id="panoge-en">BY INDUSTRY</h2><div class="ind">
-<div class="ind-row"><span class="ind-t">MANUFACTURING</span><span class="ind-d">work orders, purchasing, quality, documentation</span></div>
-<div class="ind-row"><span class="ind-t">CONSTRUCTION &amp; TRADES</span><span class="ind-d">estimates, site logs, quotes</span></div>
-<div class="ind-row"><span class="ind-t">TOURISM &amp; HOSPITALITY</span><span class="ind-d">bookings, guests in several languages, reviews</span></div>
-<div class="ind-row"><span class="ind-t">ACCOUNTING &amp; OFFICES</span><span class="ind-d">received invoices, e-invoices, deadlines</span></div>
-<div class="ind-row"><span class="ind-t">RETAIL</span><span class="ind-d">product descriptions, stock, customer support</span></div>
-</div>
-<h2 class="sec-title" id="postopek-en">HOW WE WORK TOGETHER</h2><ol class="steps">
-<li><span class="st-t">CONVERSATION</span><span class="st-d">where the most time is lost.</span></li>
-<li><span class="st-t">PLAN</span><span class="st-d">proposed solutions, cost and benefit.</span></li>
-<li><span class="st-t">PILOT</span><span class="st-d">one solution in a few weeks, on your data.</span></li>
-<li><span class="st-t">ROLLOUT</span><span class="st-d">extension and training.</span></li>
-<li><span class="st-t">SUPPORT</span><span class="st-d">new needs are built into the system.</span></li>
-</ol>
-<h2 class="sec-title" id="vprasanja-en">FREQUENT QUESTIONS</h2><div class="faq">
-<details><summary>Do we have to replace our software?</summary><p>No. If a program allows access to its data (an API, database or export), we connect it.</p></details>
-<details><summary>Is AI reliable enough?</summary><p>A human approves important decisions, and we test the solution on your data before rollout.</p></details>
-<details><summary>How much does it cost?</summary><p>It depends on scope. We start with a smaller pilot that shows the benefit before a larger investment.</p></details>
-<details><summary>Are there subsidies?</summary><p>Calls and vouchers for digitalisation are available from time to time. We help prepare the technical part.</p></details>
-</div>
-<p class="body-text tech">All queries and integrations are built with the help of Claude, Anthropic&#x27;s AI assistant.</p>
-<div class="cta" id="kontakt-en"><h2 class="cta-t">LET&#x27;S START WITH ONE PROCESS</h2><p>Tell us what takes up the most time. We&#x27;ll reply with a proposal for a first pilot.</p><a class="cta-btn" href="mailto:info@fotra.net?subject=AI">[ info@fotra.net ]</a></div>
-</div>
-      </div>
-    </div>
-
-    <div class="statusbar">
-      <div class="statusbar-inner">
-        <a class="foot-email" href="mailto:info@fotra.net">info@fotra.net</a>
-        <div class="term-log" id="termLog" aria-live="polite"></div>
-        <div class="term-line">
-          <label for="termInput" class="prompt">C:\FOTRA\AI&gt;</label>
-          <input type="text" id="termInput" class="term-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Command input" placeholder="vnesi ukaz (HELP)" data-sl-ph="vnesi ukaz (HELP)" data-en-ph="type a command (HELP)">
-        </div>
-      </div>
-    </div>
+    <a class="btn sm" href="mailto:info@fotra.net?subject=AI" id="hbtn"></a>
   </div>
-
-<div class="snake-overlay" id="snakeOverlay" hidden>
-  <div class="snake-box">
-    <button type="button" class="snake-close" id="snakeClose" aria-label="Close">✕</button>
-    <div class="snake-titlebar">
-      <p class="snake-title" data-sl="KAČA" data-en="SNAKE">KAČA</p>
-      <p class="snake-score" id="snakeScore">SCORE: 0</p>
-    </div>
-    <div class="canvas-wrap">
-      <canvas id="snakeCanvas" width="220" height="220"></canvas>
-    </div>
-    <div class="dpad" role="group" aria-label="Snake controls">
-      <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Up">&#9650;</button>
-      <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Left">&#9664;</button>
-      <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Right">&#9654;</button>
-      <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Down">&#9660;</button>
-    </div>
-    <div class="snake-status">
-      <span id="snakeMsg" data-sl="PUŠČICE/GUMBI = PREMIK" data-en="ARROWS/BTNS = MOVE">PUŠČICE/GUMBI = PREMIK</span>
-      <span data-sl="ESC=NAZAJ" data-en="ESC=BACK">ESC=NAZAJ</span>
-    </div>
-  </div>
-</div>
+</header>
+<main id="app"></main>
+<footer><div class="wrap"><span>© 2026 FOTRA · <a href="mailto:info@fotra.net">info@fotra.net</a></span><a id="home2" href="https://fotra.net/">fotra.net</a></div></footer>
 
 <script>
-  function setLang(lang){
-    document.documentElement.lang = lang;
-    document.querySelectorAll('[data-sl][data-en]').forEach(function(el){
-      el.textContent = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-sl');
-    });
-    document.querySelectorAll('.lang-block').forEach(function(b){
-      b.hidden = b.getAttribute('data-block') !== lang;
-    });
-    document.querySelectorAll('.lang-btn').forEach(function(btn){
-      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
-    });
+{
+const I={
+agent:'<path d="M12 3v3M8 21h8M6 8h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/>',
+flow:'<path d="M4 7h10M4 17h6"/><path d="M14 4l3 3-3 3M10 14l3 3-3 3"/><circle cx="19" cy="17" r="2"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h3"/>',
+book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6"/>',
+chart:'<path d="M4 20V4M4 20h16"/><path d="M8 15l3-4 3 2 5-6"/>',
+cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'
+};
+const ico=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>';
+const T={
+sl:{
+nav:[['zakaj','Zakaj'],['storitve','Storitve'],['panoge','Panoge'],['postopek','Postopek'],['vprasanja','Vprašanja']],
+hbtn:'Pišite nam',savL:'Učinek',chatT:'fotra-agent · demo',chatL:'Primer pogovora z AI asistentom, ki pripravi ponudbo',chat:[['u','Pripravi ponudbo za Novak d.o.o.: 40 m² hrastovega parketa z montažo.'],['a','Preveril sem zalogo in cenik v ERP. Na zalogi: 52 m². Osnutek: 40 m² × 49,00 € + montaža = <code>2.480,00 € + DDV</code>. Pošljem v potrditev?'],['u','Da, in dodaj v CRM.'],['a','✓ Ponudba #2026-118 čaka na vašo potrditev. ✓ Zapis dodan v CRM, opomnik čez 3 dni.']],kick:'AI rešitve po meri za podjetja',h1:'Nič več kako, ampak kaj.',
+lead:'Pri načrtovanju rešitev ni več v ospredju, kako je nekaj tehnično izvedeno, temveč kaj podjetje dejansko potrebuje. Za tehnično izvedbo poskrbijo AI orodja. Ne ostanemo pri delavnicah o ChatGPT: v vaše poslovanje vgradimo delujoče AI agente, avtomatizacije in povezave med programi, ki jih že uporabljate.',
+cta1:'Predlagajte prvi pilot',cta2:'Kaj lahko integriramo',
+route:[['Vaši sistemi',['ERP / knjigovodstvo','CRM / prodaja','E-pošta','Dokumenti in računi','Spletna stran','Excel / baze']],['AI jedro',['AI agenti','avtomatizacije','baza znanja','človek potrdi']],['Rezultat',['ponudba v minutah','knjižen račun','odgovor stranki','poročilo v ponedeljek','odgovor iz vseh podatkov']]],
+intlH:'Izkušnje z mednarodnim poslovanjem',
+intl:['Za nami je več integracij v podjetjih, ki poslujejo mednarodno. Poznamo izzive, ki jih ima podjetje s tujimi kupci in partnerji: več jezikov in valut, različna davčna pravila in dokumenti, sistemi v več državah.','To je naša velika prednost pred ostalimi ponudniki: rešitve ne zasnujemo le za lokalni trg, ampak tako, da delujejo tudi, ko podjetje raste čez mejo.'],
+facts:[['Jeziki','komunikacija s strankami v več jezikih'],['Valute','cene, računi in poročila v več valutah'],['Davki','različna pravila in dokumenti po državah'],['Sistemi','povezani programi v več državah']],
+whyH:'Zakaj implementacija po meri',
+why:'Večina AI ponudbe v regiji so uvodne delavnice. Mi rešitev načrtujemo, izdelamo, povežemo z vašimi sistemi in jo vzdržujemo, tako da sisteme, podatke in procese povežemo v en sam sistem, ki deluje kot celota.',
+quote:'Obstoječih aplikacij in procesov ni treba spreminjati: vsaka nova potreba se vgradi v že delujoč sistem. Manj administracije, podatki pa dostopni kadarkoli in kjerkoli.',
+srvH:'Kaj lahko integriramo',srvP:'Vsako področje lahko uvedemo samostojno ali kot del celote.',ex:'Primer:',
+srv:[['agent','AI agenti','Digitalni sodelavci, ki samostojno opravijo zaključeno nalogo in rezultat pošljejo v potrditev.',['prodaja, nabava, administracija, podpora','delo v več programih hkrati','pomembne odločitve potrdi človek'],'agent prebere povpraševanje, preveri zalogo in cenik v ERP ter pripravi osnutek ponudbe.','≈ 10 h/teden'],
+['flow','Avtomatizacija procesov','Ponavljajoče se ročno delo prenesemo na sistem.',['prenos podatkov brez pretipkavanja','opomniki, roki, odobritve','sprožilci iz e-pošte, obrazcev in koledarja'],'nova stranka iz obrazca se vpiše v CRM, odpre se mapa projekta, prodajalec dobi nalogo.','≈ 6 h/teden'],
+['mail','E-pošta','Predal, ki se razvrsti sam, in odgovori, pripravljeni vnaprej.',['razvrščanje po vrsti in nujnosti','osnutki odgovorov v vašem slogu in tujih jezikih','izluščenje naročil in reklamacij'],'reklamacije gredo v servis z že izpolnjenim zapisom.','≈ 5 h/teden'],
+['doc','Dokumenti, računi, ponudbe','AI prebere dokument kot človek in podatke vnese tja, kamor sodijo.',['prejeti računi in dobavnice v knjiženje','ponudbe in predračuni iz vašega cenika v minutah','pregled pogodb in dokumenti iz predlog'],'prejeti PDF računi se preverijo proti naročilnici in pripravijo za knjiženje.','5 min/ponudbo'],
+['link','Povezave z ERP in CRM','Programov ni treba menjati. Povežemo tiste, ki jih že imate.',['npr. Pantheon, Minimax, SAP Business One, Odoo, HubSpot','Microsoft 365, Google Workspace, spletne trgovine','vprašanja v naravnem jeziku nad vsemi viri'],'»Koliko smo letos prodali kupcu X?« Odgovor iz ERP in CRM v nekaj sekundah.','v sekundah'],
+['chat','Chatboti in glas','Pomočnik za stranke 24 ur na dan in govor, ki postane zapis.',['chatbot na spletni strani, Messengerju, WhatsAppu','prepis in povzetek sestankov in klicev','glasovni vnos s terena'],'vodja gradbišča narekuje dnevno poročilo, sistem ga shrani v projekt.','24/7'],
+['book','Baza znanja','Zaposleni vprašajo, AI odgovori iz vaše dokumentacije in navede vir.',['pravilniki, navodila, tehnična dokumentacija','hitrejše uvajanje novih sodelavcev','znanje ostane v podjetju'],'serviser na terenu dobi postopek za stroj iz priročnika.','−50 % uvajanja'],
+['chart','Analitika in poročila','Poročila brez ročnega dela v Excelu.',['samodejna tedenska in mesečna poročila','opozorila ob odstopanjih','napovedi prodaje in denarnega toka'],'vsak ponedeljek vodstvo dobi povzetek prodaje in terjatev.','0 ročnih poročil'],
+['cap','Izobraževanje in podpora','Ekipa rešitev zna uporabljati in ji zaupa.',['delavnice na vaših primerih','pravila za varno rabo AI','vzdrževanje in nadgradnje'],'po uvedbi praktično usposabljanje in navodila za vsak postopek.','po meri ekipe']],
+indH:'Po panogah',indP:'Kje rešitve najpogosteje prihranijo čas.',
+ind:[['Proizvodnja','delovni nalogi, nabava, kakovost, dokumentacija'],['Gradbeništvo in obrt','predračuni, gradbeni dnevniki, ponudbe'],['Turizem in gostinstvo','rezervacije, gostje v več jezikih, ocene'],['Računovodstvo in pisarne','prejeti računi, e-računi, rokovniki'],['Trgovina','opisi izdelkov, zaloga, podpora kupcem']],
+stH:'Kako poteka sodelovanje',stP:'Od prvega pogovora do delujočega sistema, korak za korakom.',
+st:[['Pogovor','kje se izgubi največ časa.'],['Načrt','predlog rešitev, strošek in korist.'],['Pilot','ena rešitev v nekaj tednih, na vaših podatkih.'],['Uvedba','razširitev in usposabljanje.'],['Podpora','nove potrebe se vgradijo v sistem.']],
+faqH:'Pogosta vprašanja',
+faq:[['Ali moramo zamenjati programe?','Ne. Če program omogoča dostop do podatkov (vmesnik, baza ali izvoz), ga povežemo.'],['Ali je AI dovolj zanesljiv?','Pomembne odločitve potrdi človek, rešitev pa pred uvedbo preizkusimo na vaših podatkih.'],['Koliko stane?','Odvisno od obsega. Začnemo z manjšim pilotom, ki pokaže korist pred večjim vložkom.'],['Ali so na voljo spodbude?','Občasno so na voljo razpisi in vavčerji za digitalizacijo. Pomagamo pripraviti tehnični del.']],
+tech:'Vse poizvedbe in integracije so narejene s pomočjo Claude, AI asistenta podjetja Anthropic.',
+endH:'Začnimo z enim procesom',endP:'Pišite nam, kaj vam vzame največ časa. Odgovorimo s predlogom prvega pilota.',endB:'Pišite nam'},
+en:{
+nav:[['zakaj','Why'],['storitve','Services'],['panoge','Industries'],['postopek','Process'],['vprasanja','FAQ']],
+hbtn:'Contact us',savL:'Impact',chatT:'fotra-agent · demo',chatL:'Example conversation with an AI assistant preparing a quote',chat:[['u','Draft a quote for Novak Ltd: 40 m² of oak parquet incl. installation.'],['a','Checked stock and prices in the ERP. In stock: 52 m². Draft: 40 m² × €49.00 + installation = <code>€2,480.00 + VAT</code>. Send for approval?'],['u','Yes, and add it to the CRM.'],['a','✓ Quote #2026-118 is waiting for your approval. ✓ CRM record added, reminder in 3 days.']],kick:'Custom AI solutions for businesses',h1:'No more how, only what.',
+lead:'When designing solutions, what matters is no longer how something is technically built, but what the business actually needs. The technical execution is handled by AI tools. We don\'t stop at ChatGPT workshops: we build working AI agents, automations and connections between the programs you already use into your business.',
+cta1:'Propose a first pilot',cta2:'What we can integrate',
+route:[['Your systems',['ERP / accounting','CRM / sales','Email','Documents & invoices','Website','Excel / databases']],['AI core',['AI agents','automations','knowledge base','human approves']],['Result',['quote in minutes','booked invoice','customer answered','Monday report','answer from all data']]],
+intlH:'Experience with international business',
+intl:['We have several integrations behind us in companies that operate internationally. We know the challenges a business faces with foreign customers and partners: multiple languages and currencies, different tax rules and documents, systems across several countries.','This is our big advantage over other providers: we don\'t design solutions for the local market only, but so that they keep working when the business grows across borders.'],
+facts:[['Languages','customer communication in several languages'],['Currencies','prices, invoices and reports in several currencies'],['Taxes','different rules and documents per country'],['Systems','connected software across countries']],
+whyH:'Why custom implementation',
+why:'Most AI offerings in the region are introductory workshops. We design the solution, build it, connect it to your systems and maintain it, joining systems, data and processes into one system that works as a whole.',
+quote:'Existing applications and processes don\'t need to change: every new need is built into the already-working system. Less administration, and data available anytime, anywhere.',
+srvH:'What we can integrate',srvP:'Each area can be introduced on its own or as part of the whole.',ex:'Example:',
+srv:[['agent','AI agents','Digital co-workers that complete a whole task on their own and send the result for approval.',['sales, purchasing, admin, support','work across several programs','a human approves important decisions'],'the agent reads an inquiry, checks stock and prices in the ERP and drafts a quote.','≈ 10 h/week'],
+['flow','Process automation','Repetitive manual work moves to the system.',['data transfer without retyping','reminders, deadlines, approvals','triggers from email, forms and calendar'],'a new customer from a web form goes into the CRM, a project folder opens, sales gets a task.','≈ 6 h/week'],
+['mail','Email','An inbox that sorts itself and replies prepared in advance.',['sorting by type and urgency','draft replies in your style and other languages','extracting orders and complaints'],'complaints go to service with the record already filled in.','≈ 5 h/week'],
+['doc','Documents, invoices, quotes','AI reads a document like a person and puts the data where it belongs.',['received invoices and delivery notes to bookkeeping','quotes from your price list in minutes','contract review and documents from templates'],'received PDF invoices are matched to the purchase order and prepared for booking.','5 min/quote'],
+['link','ERP & CRM integration','No need to switch programs. We connect the ones you have.',['e.g. Pantheon, Minimax, SAP Business One, Odoo, HubSpot','Microsoft 365, Google Workspace, online shops','plain-language questions across all sources'],'“How much did we sell to customer X this year?” Answered from ERP and CRM in seconds.','in seconds'],
+['chat','Chatbots & voice','A customer assistant 24 hours a day, and speech that becomes a record.',['chatbot on your website, Messenger, WhatsApp','meeting and call transcripts and summaries','voice entry from the field'],'a site manager dictates the daily report; the system files it in the project.','24/7'],
+['book','Knowledge base','Staff ask, AI answers from your documentation and cites the source.',['policies, manuals, technical docs','faster onboarding','knowledge stays in the company'],'a field technician gets the machine procedure from the manual.','−50% onboarding'],
+['chart','Analytics & reports','Reports without manual Excel work.',['automatic weekly and monthly reports','alerts on deviations','sales and cash-flow forecasts'],'every Monday management gets a summary of sales and receivables.','0 manual reports'],
+['cap','Training & support','The team knows how to use the solution and trusts it.',['workshops on your own cases','rules for safe AI use','maintenance and upgrades'],'hands-on training and instructions for each procedure after rollout.','tailored']],
+indH:'By industry',indP:'Where solutions most often save time.',
+ind:[['Manufacturing','work orders, purchasing, quality, documentation'],['Construction & trades','estimates, site logs, quotes'],['Tourism & hospitality','bookings, guests in several languages, reviews'],['Accounting & offices','received invoices, e-invoices, deadlines'],['Retail','product descriptions, stock, customer support']],
+stH:'How we work together',stP:'From the first conversation to a working system, step by step.',
+st:[['Conversation','where the most time is lost.'],['Plan','proposed solutions, cost and benefit.'],['Pilot','one solution in a few weeks, on your data.'],['Rollout','extension and training.'],['Support','new needs are built into the system.']],
+faqH:'Frequent questions',
+faq:[['Do we have to replace our software?','No. If a program allows access to its data (an API, database or export), we connect it.'],['Is AI reliable enough?','A human approves important decisions, and we test the solution on your data before rollout.'],['How much does it cost?','It depends on scope. We start with a smaller pilot that shows the benefit before a larger investment.'],['Are there subsidies?','Calls and vouchers for digitalisation are available from time to time. We help prepare the technical part.']],
+tech:'All queries and integrations are built with the help of Claude, Anthropic\'s AI assistant.',
+endH:'Let\'s start with one process',endP:'Tell us what takes up the most time. We\'ll reply with a proposal for a first pilot.',endB:'Contact us'}
+};
 
-    // fotra.net doesn't share this origin's localStorage, so carry the
-    // current language back to it via ?lang= on the home link.
-    var homeBtn = document.querySelector('.home-btn');
-    if(homeBtn) homeBtn.href = 'https://fotra.net/?lang=' + lang;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let twT=null;
+function typeH1(s){clearTimeout(twT);const el=document.getElementById('tw');if(!el)return;if(RM){el.textContent=s;return}let i=0;(function step(){el.textContent=s.slice(0,++i);if(i<s.length)twT=setTimeout(step,i<3?120:55+Math.random()*45)})()}
+let chT=[];
+function runChat(list){chT.forEach(clearTimeout);chT=[];const box=document.getElementById('chat');if(!box)return;box.innerHTML='';
+const add=(m)=>{const d=document.createElement('div');d.className='msg '+m[0];d.innerHTML=(m[0]=='a'?'<small>AI</small>':'')+m[1];box.appendChild(d)};
+if(RM){list.forEach(add);return}
+let t=700;list.forEach(m=>{if(m[0]=='a'){chT.push(setTimeout(()=>{const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<span></span><span></span><span></span>';box.appendChild(ty)},t));t+=1300;chT.push(setTimeout(()=>{const ty=box.querySelector('.typing');if(ty)ty.remove();add(m)},t))}else{chT.push(setTimeout(()=>add(m),t))}t+=1500});
+chT.push(setTimeout(()=>runChat(list),t+5000))}
+(function(){const c=document.getElementById('net');if(!c||!c.getContext)return;const x=c.getContext('2d');let W,H,P=[],raf=0;const D=Math.min(devicePixelRatio||1,2);
+function size(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);const n=Math.round(Math.min(70,W*H/22000));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22}))}
+function draw(){x.clearRect(0,0,W,H);const L=140;for(let i=0;i<P.length;i++){const a=P[i];for(let j=i+1;j<P.length;j++){const b=P[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;if(d<L*L){const o=1-Math.sqrt(d)/L;x.strokeStyle='rgba(129,140,248,'+(o*.35).toFixed(3)+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}}
+for(const p of P){x.fillStyle='rgba(165,180,252,.8)';x.beginPath();x.arc(p.x,p.y,1.6,0,6.283);x.fill()}}
+function tick(){for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}draw();raf=requestAnimationFrame(tick)}
+size();addEventListener('resize',()=>{size();if(RM)draw()});
+if(RM){draw();return}
+raf=requestAnimationFrame(tick);document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden)raf=requestAnimationFrame(tick)})})();
 
-    var termInputEl = document.getElementById('termInput');
-    if(termInputEl){
-      termInputEl.placeholder = termInputEl.getAttribute(lang === 'en' ? 'data-en-ph' : 'data-sl-ph');
-    }
-    try{ localStorage.setItem('fotraLang', lang); }catch(e){}
-
-    // Keep the address bar's ?lang= in sync so the current language survives
-    // a refresh, bookmark or share — without adding a back-button entry.
-    try{
-      var url = new URL(window.location.href);
-      url.searchParams.set('lang', lang);
-      history.replaceState(history.state, '', url);
-    }catch(e){}
-  }
-
-  document.querySelectorAll('.lang-btn').forEach(function(btn){
-    btn.addEventListener('click', function(){ setLang(btn.getAttribute('data-lang')); });
-  });
-
-  // ---------- SNAKE game + BACK/SNAKE terminal commands ----------
-  (function(){
-    var overlay = document.getElementById('snakeOverlay');
-    var canvas = document.getElementById('snakeCanvas');
-    var ctx = canvas.getContext('2d');
-    var scoreEl = document.getElementById('snakeScore');
-    var msgEl = document.getElementById('snakeMsg');
-    var closeBtn = document.getElementById('snakeClose');
-    var termInput = document.getElementById('termInput');
-
-    var GRID = 20;
-    var CELL = canvas.width / GRID;
-    var snake, dir, nextDir, food, score, loopId, gameOver, gameStarted;
-    var msgState = 'idle';
-    var msgs = {
-      sl: { idle:'PUŠČICE/GUMBI = PREMIK', playing:'IGRA SE...', over:'KONEC - ENTER/GUMB=ZNOVA' },
-      en: { idle:'ARROWS/BTNS = MOVE', playing:'PLAYING...', over:'GAME OVER - ENTER/BTN=RESTART' }
-    };
-    function currentLang(){ return document.documentElement.lang === 'en' ? 'en' : 'sl'; }
-    function updateMsg(){ msgEl.textContent = msgs[currentLang()][msgState]; }
-
-    function resetGame(){
-      snake = [{x:10,y:10},{x:9,y:10},{x:8,y:10}];
-      dir = {x:1,y:0}; nextDir = {x:1,y:0};
-      score = 0; gameOver = false; gameStarted = false;
-      placeFood();
-      scoreEl.textContent = 'SCORE: 0';
-      msgState = 'idle'; updateMsg();
-      drawGame();
-    }
-    function placeFood(){
-      var ok = false;
-      while(!ok){
-        food = { x: Math.floor(Math.random()*GRID), y: Math.floor(Math.random()*GRID) };
-        ok = !snake.some(function(s){ return s.x === food.x && s.y === food.y; });
-      }
-    }
-    function drawGame(){
-      ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#FF5555'; ctx.fillRect(food.x*CELL, food.y*CELL, CELL, CELL);
-      snake.forEach(function(seg, i){
-        ctx.fillStyle = i === 0 ? '#FFFFFF' : '#55FF55';
-        ctx.fillRect(seg.x*CELL + 1, seg.y*CELL + 1, CELL - 2, CELL - 2);
-      });
-    }
-    function tick(){
-      if(gameOver) return;
-      dir = nextDir;
-      var head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-      var hitWall = head.x < 0 || head.x >= GRID || head.y < 0 || head.y >= GRID;
-      var hitSelf = snake.some(function(s){ return s.x === head.x && s.y === head.y; });
-      if(hitWall || hitSelf){
-        gameOver = true; clearInterval(loopId); msgState = 'over'; updateMsg();
-        return;
-      }
-      snake.unshift(head);
-      if(head.x === food.x && head.y === food.y){
-        score += 10; scoreEl.textContent = 'SCORE: ' + score; placeFood();
-      } else {
-        snake.pop();
-      }
-      drawGame();
-    }
-    function startGame(){
-      if(gameStarted) return;
-      gameStarted = true; msgState = 'playing'; updateMsg();
-      loopId = setInterval(tick, 120);
-    }
-    function applyDir(d){
-      if(gameOver) return;
-      if(dir.x + d.x !== 0 || dir.y + d.y !== 0){ nextDir = d; }
-      startGame();
-    }
-    var dirMap = { up:{x:0,y:-1}, down:{x:0,y:1}, left:{x:-1,y:0}, right:{x:1,y:0} };
-    document.querySelectorAll('.dpad-btn').forEach(function(btn){
-      btn.addEventListener('click', function(e){
-        e.preventDefault();
-        if(gameOver){ resetGame(); return; }
-        applyDir(dirMap[btn.getAttribute('data-dir')]);
-      });
-    });
-
-    var snakeHistoryPushed = false;
-    function openSnake(){
-      overlay.hidden = false;
-      resetGame();
-      history.pushState({ fotraScreen:'snake' }, '');
-      snakeHistoryPushed = true;
-    }
-    function closeSnake(viaPopstate){
-      clearInterval(loopId);
-      overlay.hidden = true;
-      termInput.focus({ preventScroll:true });
-      if(snakeHistoryPushed && !viaPopstate){
-        snakeHistoryPushed = false;
-        history.back();
-      } else {
-        snakeHistoryPushed = false;
-      }
-    }
-    window.addEventListener('popstate', function(){
-      if(!overlay.hidden){ closeSnake(true); }
-    });
-    closeBtn.addEventListener('click', function(){ closeSnake(); });
-
-    document.addEventListener('keydown', function(e){
-      if(!overlay.hidden){
-        var arrowMap = { ArrowUp:{x:0,y:-1}, ArrowDown:{x:0,y:1}, ArrowLeft:{x:-1,y:0}, ArrowRight:{x:1,y:0} };
-        if(e.key === 'Escape'){ e.preventDefault(); closeSnake(); return; }
-        if(arrowMap[e.key]){ e.preventDefault(); applyDir(arrowMap[e.key]); return; }
-        if(gameOver && e.key === 'Enter'){ e.preventDefault(); resetGame(); return; }
-        return;
-      }
-      if(e.key === 'Escape'){
-        window.location.href = 'https://fotra.net/?lang=' + currentLang();
-      }
-    });
-
-    var termLog = document.getElementById('termLog');
-    var termHelp = {
-      sl: ['Ukazi: STORITVE = seznam storitev    KONTAKT = pišite nam', 'BACK = nazaj na fotra.net    SNAKE = igra Kača', 'CLS = počisti zaslon    HELP = ta pomoč'],
-      en: ['Commands: SERVICES = list of services    CONTACT = write to us', 'BACK = back to fotra.net    SNAKE = Snake game', 'CLS = clear screen    HELP = this help']
-    };
-    var termUnknown = {
-      sl: function(c){ return ["'" + c + "' ni prepoznan kot ukaz.", 'Vtipkaj HELP za pomoč.']; },
-      en: function(c){ return ["'" + c + "' is not a recognized command.", 'Type HELP for help.']; }
-    };
-    function termPrint(lines){
-      lines.forEach(function(line){
-        var row = document.createElement('div');
-        row.textContent = line;
-        termLog.appendChild(row);
-      });
-      termLog.scrollTop = termLog.scrollHeight;
-    }
-    var termSvc = { sl: ['01 AI AGENTI', '02 AVTOMATIZACIJA PROCESOV', '03 E-POŠTA', '04 DOKUMENTI, RAČUNI, PONUDBE', '05 POVEZAVE Z ERP IN CRM', '06 CHATBOTI IN GLAS', '07 BAZA ZNANJA', '08 ANALITIKA IN POROČILA', '09 IZOBRAŽEVANJE IN PODPORA'], en: ['01 AI AGENTS', '02 PROCESS AUTOMATION', '03 EMAIL', '04 DOCUMENTS, INVOICES, QUOTES', '05 ERP & CRM INTEGRATION', '06 CHATBOTS & VOICE', '07 KNOWLEDGE BASE', '08 ANALYTICS & REPORTS', '09 TRAINING & SUPPORT'] };
-    function termRunCommand(raw){
-      var cmd = raw.trim();
-      if(!cmd) return;
-      termPrint(['C:\\FOTRA\\AI>' + cmd]);
-      var norm = cmd.toUpperCase();
-      if(norm === 'BACK'){
-        termPrint([currentLang() === 'sl' ? 'Odpiram ...' : 'Opening ...']);
-        window.setTimeout(function(){ window.location.href = 'https://fotra.net/?lang=' + currentLang(); }, 200);
-        return;
-      }
-      if(norm === 'SNAKE'){
-        termPrint([currentLang() === 'sl' ? 'Zaganjam KACA.EXE ...' : 'Launching SNAKE.EXE ...']);
-        window.setTimeout(openSnake, 200);
-        return;
-      }
-      if(norm === 'STORITVE' || norm === 'SERVICES'){
-        termPrint(termSvc[currentLang()]);
-        var t = document.getElementById('storitve-' + currentLang());
-        if(t) t.scrollIntoView({ behavior:'smooth', block:'start' });
-        return;
-      }
-      if(norm === 'KONTAKT' || norm === 'CONTACT'){
-        termPrint(['info@fotra.net']);
-        var k = document.getElementById('kontakt-' + currentLang());
-        if(k) k.scrollIntoView({ behavior:'smooth', block:'start' });
-        return;
-      }
-      if(norm === 'HELP' || norm === '?'){ termPrint(termHelp[currentLang()]); return; }
-      if(norm === 'CLS' || norm === 'CLEAR'){ termLog.innerHTML = ''; return; }
-      termPrint(termUnknown[currentLang()](cmd));
-    }
-    termInput.addEventListener('keydown', function(e){
-      if(e.key === 'Enter'){
-        e.preventDefault();
-        termRunCommand(termInput.value);
-        termInput.value = '';
-      }
-    });
-    document.querySelector('.statusbar').addEventListener('click', function(){ termInput.focus(); });
-
-    // Deferred: runs after the initial-language IIFE below has called
-    // setLang(), so the greeting prints in the language the page
-    // actually loads in (?lang=, then localStorage, then sl default).
-    setTimeout(function(){
-      termPrint([currentLang() === 'sl' ? 'Vtipkaj HELP za seznam ukazov.' : 'Type HELP for a list of commands.']);
-    }, 0);
-  })();
-
-  // Restore the language: ?lang= from a fotra.net link takes priority
-  // (this is now a different origin, so localStorage isn't shared with
-  // the hub), then this page's own last choice, then sl by default.
-  (function(){
-    var initialLang = 'sl';
-    try{
-      var urlLang = new URLSearchParams(window.location.search).get('lang');
-      var stored = localStorage.getItem('fotraLang');
-      if(urlLang === 'en' || urlLang === 'sl'){ initialLang = urlLang; }
-      else if(stored === 'en' || stored === 'sl'){ initialLang = stored; }
-    }catch(e){}
-    setLang(initialLang);
-  })();
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const M='mailto:info@fotra.net?subject=AI';
+function render(l){
+const t=T[l];
+document.documentElement.lang=l;
+document.getElementById('hbtn').textContent=t.hbtn;
+document.getElementById('nav').innerHTML=t.nav.map(n=>'<a href="#'+n[0]+'">'+esc(n[1])+'</a>').join('');
+document.getElementById('app').innerHTML=
+'<section class="band hero"><div class="wrap"><div class="hero-top"><div><p class="kick">'+esc(t.kick)+'</p><h1 aria-label="'+esc(t.h1)+'"><span class="tw" id="tw" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span></h1><p class="lead">'+esc(t.lead)+'</p><div class="cta-row"><a class="btn" href="'+M+'">'+esc(t.cta1)+' →</a><a class="btn ghost" href="#storitve">'+esc(t.cta2)+'</a></div></div><div class="chatbox glass" role="img" aria-label="'+esc(t.chatL)+'"><div class="chat-h"><i></i>'+esc(t.chatT)+'</div><div class="chat-b" id="chat" aria-hidden="true"></div></div></div>'+
+'<div class="route" aria-hidden="true"><span class="dot"></span>'+t.route.map((r,i)=>'<div class="node'+(i==1?' core':'')+'"><h3>'+esc(r[0])+'</h3><ul>'+r[1].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('')+'</div></div></section>'+
+'<section class="band zone"><div class="wrap intl"><div><h2>'+esc(t.intlH)+'</h2>'+t.intl.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div><div class="facts">'+t.facts.map(f=>'<div class="fact"><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>').join('')+'</div></div></section>'+
+'<section class="band" id="zakaj"><div class="wrap why"><h2>'+esc(t.whyH)+'</h2><div class="txt"><p>'+esc(t.why)+'</p><p class="quote">'+esc(t.quote)+'</p></div></div></section>'+
+'<section class="band zone" id="storitve"><div class="wrap"><div class="head"><h2>'+esc(t.srvH)+'</h2><p>'+esc(t.srvP)+'</p></div><div class="grid">'+t.srv.map(s=>'<article class="card"><div class="ic">'+ico(s[0])+'</div><h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p><ul>'+s[3].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="sav"><span>'+esc(t.savL)+'</span><b>'+esc(s[5])+'</b></div><p class="ex"><b>'+esc(t.ex)+'</b> '+esc(s[4])+'</p></article>').join('')+'</div></div></section>'+
+'<section class="band" id="panoge"><div class="wrap"><div class="head"><h2>'+esc(t.indH)+'</h2><p>'+esc(t.indP)+'</p></div><div class="ind">'+t.ind.map(r=>'<div class="row"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div>').join('')+'</div></div></section>'+
+'<section class="band zone" id="postopek"><div class="wrap"><div class="head"><h2>'+esc(t.stH)+'</h2><p>'+esc(t.stP)+'</p></div><ol class="steps">'+t.st.map(s=>'<li><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></li>').join('')+'</ol></div></section>'+
+'<section class="band" id="vprasanja"><div class="wrap faq"><h2>'+esc(t.faqH)+'</h2><div><div>'+t.faq.map(q=>'<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join('')+'</div><p class="tech">'+esc(t.tech)+'</p></div></div></section>'+
+'<section class="band end" id="kontakt"><div class="wrap end-in"><div><h2>'+esc(t.endH)+'</h2><p>'+esc(t.endP)+'</p></div><div><a class="btn" href="'+M+'">'+esc(t.endB)+' →</a><span class="mail">info@fotra.net</span></div></div></section>';
+document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l?'true':'false'));
+typeH1(t.h1);runChat(t.chat);
+try{localStorage.setItem('fotraLang',l)}catch(e){}
+['home','home2'].forEach(id=>{const a=document.getElementById(id);if(a)a.href='https://fotra.net/?lang='+l});
+try{const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(history.state,'',u)}catch(e){}
+}
+let start='sl';
+try{const s=localStorage.getItem('fotraLang');if(s=='en')start='en';const q=new URLSearchParams(location.search).get('lang');if(q=='en'||q=='sl')start=q}catch(e){}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>render(b.dataset.l)));
+render(start);
+}
 </script>
-
 </body>
 </html>
