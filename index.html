@@ -35,7 +35,11 @@ a{color:inherit}
 header{text-align:center;border-bottom:2px solid var(--cyan-dim);padding:clamp(1rem,4vw,1.8rem) var(--pad) .9rem}
 .bar{display:flex;flex-direction:column;align-items:center;gap:.7rem}
 .logo{text-decoration:none;font-size:clamp(2.2rem,9vw,3.2rem);line-height:1;letter-spacing:.12em;color:var(--yellow);text-shadow:0 0 6px rgba(255,255,85,.5)}
-.logo .mark{display:none}
+.logo{margin:0}
+.ctrl{display:flex;align-items:center;gap:14px}
+.ico{display:inline-flex;color:var(--cyan);text-decoration:none;transition:color .15s,transform .15s}
+.ico svg{width:20px;height:20px}
+.ico:hover,.ico:focus-visible{color:var(--yellow);transform:translateY(-1px);outline:none}
 nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1.2rem}
 nav a{color:var(--cyan);text-decoration:none;letter-spacing:.06em;text-transform:uppercase}
 nav a:hover,nav a:focus-visible{color:var(--yellow);outline:none}
@@ -140,13 +144,16 @@ footer a:hover{color:var(--yellow)}
 <body>
 <header>
   <div class="wrap bar">
-    <a class="logo" id="home" href="https://fotra.net/"><img class="mark" src="favicon.svg" alt="" width="30" height="30">AI</a>
+    <p class="logo">AI</p>
     <nav id="nav"></nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-l="sl" aria-pressed="true">SL</button>
-      <button type="button" data-l="en" aria-pressed="false">EN</button>
+    <div class="ctrl">
+      <a class="ico" id="home" href="https://fotra.net/" aria-label="fotra.net" title="fotra.net"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-5h4v5h4a1 1 0 0 0 1-1v-9"/></svg></a>
+      <a class="ico" href="mailto:info@fotra.net?subject=AI" aria-label="info@fotra.net" title="info@fotra.net"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="sl" aria-pressed="true">SI</button>
+        <button type="button" data-l="en" aria-pressed="false">EN</button>
+      </div>
     </div>
-    <a class="btn sm" href="mailto:info@fotra.net?subject=AI" id="hbtn"></a>
   </div>
 </header>
 <main id="app"></main>
@@ -244,7 +251,7 @@ const M='mailto:info@fotra.net?subject=AI';
 function render(l){
 const t=T[l];
 document.documentElement.lang=l;
-document.getElementById('hbtn').textContent=t.hbtn;
+
 document.getElementById('nav').innerHTML=t.nav.map(n=>'<a href="#'+n[0]+'">'+esc(n[1])+'</a>').join('');
 document.getElementById('app').innerHTML=
 '<section class="band hero"><div class="wrap"><div class="hero-top"><div><p class="kick">'+esc(t.kick)+'</p><h1 aria-label="'+esc(t.h1)+'"><span class="tw" id="tw" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span></h1><p class="lead">'+esc(t.lead)+'</p><div class="cta-row"><a class="btn" href="'+M+'">'+esc(t.cta1)+' →</a><a class="btn ghost" href="#storitve">'+esc(t.cta2)+'</a></div></div><div class="chatbox glass" role="img" aria-label="'+esc(t.chatL)+'"><div class="chat-h"><i></i>'+esc(t.chatT)+'</div><div class="chat-b" id="chat" aria-hidden="true"></div></div></div>'+
